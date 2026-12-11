@@ -229,7 +229,7 @@ footer ul{padding-left:18px}
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <header class="band hero" id="top">
-  <div class="meta"><span class="chip">Subclass 189 + 190</span><span class="chip">Physiotherapist 252511</span><span class="chip">Yash as partner</span></div>
+  <div class="meta"><span class="chip">Subclass 189 + 190</span><span class="chip">Vanshika · Physiotherapist 252511</span><span class="chip">Yash as partner</span></div>
   <h1>Road to Australian PR <span>one tick at a time</span></h1>
   <div class="arcwrap rv" id="arcwrap">
     <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" aria-label="Flight path from India to Australia showing overall progress">
@@ -262,12 +262,12 @@ footer ul{padding-left:18px}
 
 <section class="band" id="path">
   <h2 class="rv">The pathway</h2>
-  <p class="sub rv">Her track runs through APEP to the visa. Yash's track feeds the +10 partner points. Stages light up as you tick their tasks.</p>
-  <div class="lane"><span class="dot" style="background:var(--her)"></span>Her: APEP → PR</div>
+  <p class="sub rv">Vanshika's track runs through APEP to the visa. Yash's track feeds the +10 partner points. Stages light up as you tick their tasks.</p>
+  <div class="lane"><span class="dot" style="background:var(--her)"></span>Vanshika: APEP → PR</div>
   <div class="flow" id="flowHer"></div>
   <div class="lane"><span class="dot" style="background:var(--yash)"></span>Yash: partner points</div>
   <div class="flow" id="flowYash"></div>
-  <p class="feeds rv">Both Yash's results go into her EOI and the visa application. Without either, she loses 10 points.</p>
+  <p class="feeds rv">Both Yash's results go into Vanshika's EOI and the visa application. Without either, she loses 10 points.</p>
 </section>
 
 <section class="band" id="next">
@@ -281,7 +281,7 @@ footer ul{padding-left:18px}
   <div class="bar">
     <div class="filters" role="group" aria-label="Filter tasks">
       <button class="f" data-f="all" aria-pressed="true">All</button>
-      <button class="f" data-f="her" aria-pressed="false">Her</button>
+      <button class="f" data-f="her" aria-pressed="false">Vanshika</button>
       <button class="f" data-f="yash" aria-pressed="false">Yash</button>
       <button class="f" data-f="both" aria-pressed="false">Both</button>
       <button class="f" data-f="open" aria-pressed="false">Hide done</button>
@@ -296,11 +296,11 @@ footer ul{padding-left:18px}
   <h2 class="rv">Timeline</h2>
   <p class="sub rv">Swipe sideways. Diamonds are exams and deadlines, glowing pills are milestones, dashed pills are fixed dates.</p>
   <div class="tl" id="tl"><div class="track" id="track"></div></div>
-  <div class="lanes"><span><span class="dot" style="background:var(--her)"></span> Her</span><span><span class="dot" style="background:var(--yash)"></span> Yash</span><span><span class="dot" style="background:var(--both)"></span> Both</span></div>
+  <div class="lanes"><span><span class="dot" style="background:var(--her)"></span> Vanshika</span><span><span class="dot" style="background:var(--yash)"></span> Yash</span><span><span class="dot" style="background:var(--both)"></span> Both</span></div>
 </section>
 
 <section class="band" id="points">
-  <h2 class="rv">Her points</h2>
+  <h2 class="rv">Vanshika's points</h2>
   <div class="pts rv" id="ptsBox">
     <div class="bigpts"><b id="ptsNow">0</b><span class="sub" id="ptsSub">secured of 80 target</span></div>
     <div class="stackbar" id="stack"></div>
@@ -361,7 +361,7 @@ const fmtS=s=>pd(s).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
 const cost=t=>t.inr!=null?t.inr:(t.aud||0)*RATE;
 const inr=n=>n>=100000?"₹"+(n/100000).toFixed(n>=1000000?1:2).replace(/\.?0+$/,"")+" L":"₹"+Math.round(n).toLocaleString("en-IN");
 const costLbl=t=>{if(t.aud)return "A$"+t.aud.toLocaleString("en-AU")+" ≈ "+inr(t.aud*RATE);if(t.inr)return inr(t.inr);return "Free"};
-const WHO={her:["Her","var(--her)"],yash:["Yash","var(--yash)"],both:["Both","var(--both)"]};
+const WHO={her:["Vanshika","var(--her)"],yash:["Yash","var(--yash)"],both:["Both","var(--both)"]};
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));
 
 /* ---------- state: db (shared, follows you to any device) with localStorage fallback ---------- */
@@ -529,7 +529,7 @@ function renderPoints(){
   const segs=[
     {l:"Age 25–32",p:30,ok:true,c:"#b8486a",st:"Locked in until Jul 2034"},
     {l:"Bachelor degree",p:15,ok:true,c:"#9a3d7c",st:"Locked in"},
-    {l:"Superior English",p:20,ok:S("eng-test"),c:"#f0565a",st:"Needs her 8+ test"},
+    {l:"Superior English",p:20,ok:S("eng-test"),c:"#f0565a",st:"Needs her 8+ English test"},
     {l:"Partner skills",p:10,ok:S("y-eng")&&S("y-acs-out"),c:"#4a8fbf",st:"Needs Yash's English + ACS"},
     {l:"NAATI CCL",p:5,ok:S("naati"),c:"#f97a45",st:"Needs NAATI pass"},
     {l:"3 yrs experience",p:5,ok:today>=pd("2028-04-07"),c:"#ffb347",st:"Automatic on 7 Apr 2028"},
@@ -546,7 +546,7 @@ function renderPoints(){
 const growSegs=()=>document.querySelectorAll(".seg").forEach(s=>s.style.width=s.dataset.w+"%");
 
 /* ---------- money ---------- */
-const GROUPS=[["Her exams and APC","her",["p0","p1","p2","p3","p4","p5"]],["Yash: English + ACS","yash",["p1","p2","p3","p4","p5"]],["Melbourne workshop trip","trip",["p4"]],["Visa, medicals, police","visa",["p6"]],["Moving and setting up","move",["p7","p8"]],["Wedding admin and other","other",[]]];
+const GROUPS=[["Vanshika: exams and APC","her",["p0","p1","p2","p3","p4","p5"]],["Yash: English + ACS","yash",["p1","p2","p3","p4","p5"]],["Melbourne workshop trip","trip",["p4"]],["Visa, medicals, police","visa",["p6"]],["Moving and setting up","move",["p7","p8"]],["Wedding admin and other","other",[]]];
 const TRIP=new Set(["visitor","flights-ws","stay-ws","ins-ws","fx-ws","ws-book","workshop"]);
 function grp(t){if(TRIP.has(t.id))return"trip";if(t.p==="p6")return"visa";if(t.p==="p7"||t.p==="p8")return"move";if(t.who==="yash")return"yash";if(t.who==="her")return"her";return"other"}
 function renderMoney(){
@@ -565,7 +565,7 @@ const growMoney=()=>{document.querySelectorAll("#donut circle[data-d]").forEach(
 
 /* ---------- risks ---------- */
 const RISKS=[
-  {h:"Her Superior English",p:"Without IELTS 8 in every band (or PTE L69 R70 W85 S88) she has 70 points or less and is unlikely to be invited. Get it done early; budget 3 attempts.",hot:1},
+  {h:"Vanshika's Superior English",p:"Without IELTS 8 in every band (or PTE L69 R70 W85 S88) she has 70 points or less and is unlikely to be invited. Get it done early; budget 3 attempts.",hot:1},
   {h:"June written result vs September window",p:"Results land in late July, after the September window closes on 20 July. A fail means 2 December 2027 and about 6 months' delay. Aim for a first-time pass.",hot:1},
   {h:"Yash's ACS validity",p:"ACS results last 24 months and must be valid when she is invited. Lodge in June to August 2027, not earlier. Fee rises to A$1,551 on 5 Jan 2027."},
   {h:"DCPOT still provisional",p:"AHPRA will want a good-standing certificate sent directly by DCPOT, issued within 3 months of her application. Make it permanent and learn its process now."},

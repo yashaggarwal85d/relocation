@@ -1,5 +1,5 @@
 /* Journey data. Edit this file to change tasks; ids must stay stable so saved ticks keep working.
-   who: her | yash | both. d: date the task sits on the timeline (start or due). due: hard deadline.
+   who: her (Vanshika) | yash | both. d: date the task sits on the timeline (start or due). due: hard deadline.
    inr: estimated cost in rupees, aud: fee in A$ (A$1 ≈ ₹65). est: cost or date is an estimate.
    k: "m" milestone, "x" exam/deadline. done: already done as of 11 Dec 2026. */
 window.PHASES = [
