@@ -92,6 +92,7 @@ window.TASKS = [
   { id: "eoi", p: "p5", who: "her", t: "Lodge the EOI: 189 + 190 (South Australia, Tasmania) at 80 points", d: "2028-02-05", where: "SkillSelect", inr: 0, k: "x", n: "Claim partner points with Yash's ACS and English. Free to lodge.", l: "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect" },
   { id: "state-roi", p: "p5", who: "her", t: "Register interest with South Australia and Tasmania if their portals need a separate ROI", d: "2028-02-10", where: "migration.sa.gov.au, Migration Tasmania", inr: 0, l: "https://migration.sa.gov.au/" },
   { id: "pts85", p: "p5", who: "her", t: "3 years' experience: check the EOI now shows 85 (90 for 190)", d: "2028-04-07", where: "SkillSelect", inr: 0, k: "m" },
+  { id: "acs-expiry", p: "p5", who: "yash", t: "Only if not invited by early 2029: lodge a fresh ACS assessment about 3 months before the old one expires", d: "2029-03-01", where: "ACS online portal", aud: 1551, est: 1, opt: 1, n: "ACS has no renewal. An expired result means a new full application, and the outcome can differ. If it lapses before the invitation, partner points fall from 10 to 5. Once invited, later expiry doesn't matter." },
   { id: "watch", p: "p5", who: "both", t: "Watch each invitation round and the physio cutoff (75 in June 2026)", d: "2028-03-01", where: "SkillSelect rounds", inr: 0, l: "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/invitation-rounds" },
 
   // ---------- p6 invitation → grant ----------
