@@ -440,7 +440,8 @@ const W3=(()=>{const f=$("#world"),hr=new Date().getHours(),force=new URLSearchP
   const coarse=matchMedia("(pointer:coarse)").matches;
   let gl2=false;try{gl2=!!document.createElement("canvas").getContext("webgl2")}catch(e){}
   const st={ready:false,want:false,scene,ok:gl2};
-  if(gl2)f.src=`world/index.html?scene=${scene}&bg&clean${coarse?"&quality=low":""}`;
+  const base=/github\.io$|^127\.0\.0\.1$|^localhost$/.test(location.hostname)?"world/":"https://yashaggarwal85d.github.io/relocation/world/";
+  if(gl2){f.src=`${base}index.html?scene=${scene}&bg&clean${coarse?"&quality=low":""}`;setTimeout(()=>{if(!st.ready){st.ok=false;if(st.want){stop();toast("The 3D world couldn't load here. Open the GitHub Pages version to play.")}}},90000)}
   const send=m=>{try{f.contentWindow.postMessage(m,"*")}catch(e){}};
   addEventListener("message",e=>{if(e.source!==f.contentWindow||!e.data||typeof e.data!=="object")return;
     if(e.data.tracker==="ready"){st.ready=true;document.documentElement.classList.add("w3d");document.body.classList.add("wready");setTimeout(()=>Paint.stop(),2400);if(st.want)go()}
