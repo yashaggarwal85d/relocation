@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1a22">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Road to Australian PR</title>
 <meta name="claude:search" content="A personal journey tracker for a skilled migration application to Australia, from professional exams to visa grant and landing. A hand-painted oil-style night scene with an aurora, a snowy peak and a lantern-lit path opens the page, followed by a pathway of stages, a countdown to the next deadline, every task by phase with checkboxes, a detail sheet for each step with deadlines, expiry, prerequisites and official links, a timeline, a points meter and a budget chart. Calm oil-painting style: deep night blues, brush-textured panels, aurora green and lantern amber.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,22 +41,67 @@ h1,h2,h3{margin:0;font-family:"Josefin Sans",sans-serif;line-height:1.05;text-wr
 @keyframes fall{to{stroke-dashoffset:-40}}
 .glowp{animation:glowp 3.5s ease-in-out infinite}
 @keyframes glowp{50%{opacity:.55}}
-.htxt{position:absolute;left:max(5vw,18px);right:max(5vw,18px);top:calc(26px + env(safe-area-inset-top));color:#f4ecd8;z-index:2;text-shadow:0 2px 22px #0009}
-.htxt h1{font-size:clamp(44px,10vw,96px);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#f6eedb}
-.htxt .rule{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:clamp(12px,2.6vw,15px);color:#f0c27a}
-.htxt .rule::before,.htxt .rule::after{content:"";height:1px;width:38px;background:currentColor;opacity:.6}
-.htxt .tag{margin-top:14px;font-size:15px;max-width:30ch;color:#dde6dc}
-.prog{position:absolute;right:max(5vw,18px);bottom:110px;text-align:right;color:#fdf3dc;z-index:2;text-shadow:0 2px 18px #0006}
-.prog b{display:block;font:700 clamp(56px,14vw,120px)/.9 "Josefin Sans",sans-serif}
-.prog span{font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:#0b1a22b3;border:1px solid #ffffff26;font-size:12px;color:#e9e0cb;text-shadow:none;white-space:nowrap;width:max-content}
+.htxt{position:absolute;left:max(5vw,20px);right:max(5vw,20px);top:calc(28px + env(safe-area-inset-top));color:#f4ecd8;z-index:2;text-shadow:0 2px 22px #0009;max-width:min(980px,90vw)}
+.eyebrow{font-size:clamp(11px,2.4vw,13px);color:#f0c27a;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+.htxt h1{font-size:clamp(46px,6.6vw,104px);font-weight:700;letter-spacing:.035em;text-transform:uppercase;color:#f6eedb;margin-top:12px;line-height:.98}
+.htxt .tag{margin:16px 0 0;font-size:clamp(15px,1.6vw,18px);max-width:34ch;color:#dde6dc}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff1f;font-size:12px;color:#d9e2da;white-space:nowrap;width:max-content}
+.chip .dot{width:7px;height:7px}
+/* hero card */
+.hcard{position:absolute;z-index:2;left:max(5vw,14px);right:max(5vw,14px);bottom:calc(92px + env(safe-area-inset-bottom));max-width:620px;display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;padding:18px 20px;border-radius:24px;background:linear-gradient(160deg,#0b1d24e0,#0a1a20c4);border:1px solid #ffffff1c;box-shadow:0 30px 60px -30px #000,inset 0 1px 0 #ffffff14;color:#efe7d4}
+.ring{position:relative;width:96px;height:96px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{stroke:#ffffff1a}.ring .fg{stroke:url(#ringG);transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1}
+.ring b{font:700 26px "Josefin Sans",sans-serif}
+.ring span{font-size:11px;color:#a3b4ac;margin-top:3px}
+.hnext{display:grid;gap:3px;min-width:0}
+.hnext .cap{font-size:11px;color:#f0c27a}
+.hnext b{font-size:clamp(15px,1.7vw,18px);line-height:1.3;cursor:pointer;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.hnext .d{font-size:13px;color:#a3b4ac}
+.hnext .d em{font-style:normal;color:#46d6a0;font-weight:800}
+.hstats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid #ffffff14;padding-top:12px}
+.hstats b{display:block;font:700 clamp(20px,2.4vw,26px)/1.05 "Josefin Sans",sans-serif}
+.hstats span{font-size:12px;color:#a3b4ac}
+.strip{grid-column:1/-1;display:grid;gap:7px}
+.strip .bar9{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.strip .bar9 i{height:6px;border-radius:9px;background:#ffffff1a;position:relative}
+.strip .bar9 i.d{background:linear-gradient(90deg,#5fbf86,#46d6a0)}
+.strip .bar9 i.n{background:linear-gradient(90deg,#46d6a0,#f0b35a);box-shadow:0 0 12px #f0b35a88}
+.strip .lab{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#a3b4ac;flex-wrap:wrap}
+.strip .lab b{color:#efe7d4}
+.hact{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:600px){.hact{flex-wrap:nowrap}.btnP,.btnG{padding:0 14px;white-space:nowrap}}
+.btnP{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:linear-gradient(160deg,#6ff0bd,#2fbf8a);color:#0b1a1c;font:800 14px Nunito,sans-serif;cursor:pointer;box-shadow:0 8px 24px -8px #46d6a0aa}
+.btnP svg{width:14px;height:14px;fill:currentColor}
+.btnG{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;color:#dfe8df;text-decoration:none;font-size:14px;border:1px solid #ffffff24}
+.hact .chips{margin-left:auto}
+@media(min-width:900px){.hcard{left:auto;right:max(5vw,24px);bottom:calc(110px + env(safe-area-inset-bottom));width:min(520px,42vw)}}
+@media(max-width:600px){.hcard{padding:14px;gap:10px 14px;border-radius:20px}.ring{width:74px;height:74px}.ring b{font-size:20px}.hact .chips{display:none}.htxt h1{font-size:clamp(40px,12vw,56px)}}
+@media(max-height:700px) and (max-width:600px){.htxt .tag{display:none}.hstats{display:none}}
+/* loader */
+html.loading{overflow:hidden}
+#loader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#123039 0%,#07141b 60%,#050d12 100%);transition:opacity .9s ease,visibility 0s .9s}
+#loader.out{opacity:0;visibility:hidden;pointer-events:none}
+.ld{display:grid;justify-items:center;gap:16px;color:#cfe9df;text-align:center;padding:24px}
+.ld svg{width:72px;height:96px;filter:drop-shadow(0 0 22px #f0b35a66)}
+.ld .fl{animation:ldf 1.6s ease-in-out infinite;transform-origin:36px 58px}
+@keyframes ldf{50%{transform:scale(.86);opacity:.75}}
+.ldT{font:700 clamp(20px,5vw,30px) "Josefin Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f3ead6}
+.ldBar{width:min(260px,70vw);height:4px;border-radius:9px;background:#ffffff14;overflow:hidden}
+.ldBar i{display:block;height:100%;width:4%;border-radius:9px;background:linear-gradient(90deg,#46d6a0,#f0b35a);transition:width .5s ease}
+#ldSkip{margin-top:6px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid #ffffff2a;background:none;color:#cfe9df;font:600 13px Nunito,sans-serif;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s}
+#ldSkip.on{opacity:1;visibility:visible}
+.ldL{font-size:13px;color:#8fa9a1;letter-spacing:.06em;min-height:1.2em}
 .fade{display:none}
 #flies{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 /* the 3D painted world behind everything */
 #world{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 2.2s ease;background:#0b1a22}
 html.w3d #world{opacity:1}
-html.w3d #paint{opacity:0;transition:opacity 2.2s ease}
+#paint{display:none}
+html.paint2d #paint{display:block}
 html.w3d .scene{background:transparent}
 html.w3d .scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#06141bcc 0%,#06141b80 34%,#06141b00 58%,#06141b00 78%,#06141b99 100%)}
 html.w3d #flies{display:none}
@@ -66,7 +116,7 @@ body.playing:not(.wready) #loadW{display:block}
 nav.tabs a.play{color:#0b1a1c;background:linear-gradient(160deg,#6ff0bd,#2fbf8a);box-shadow:0 0 18px #46d6a066}
 nav.tabs a.play svg{fill:currentColor;stroke:none}
 /* depth */
-.htxt{will-change:transform,opacity}
+.htxt,.hcard{will-change:transform,opacity}
 .htxt h1{text-shadow:0 1px 0 #d9cdb2,0 2px 0 #b9ad93,0 3px 0 #9c9179,0 4px 0 #7f7562,0 10px 24px #000a}
 .band{transform-origin:50% 50%;will-change:transform}
 .tilt{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .25s ease-out,box-shadow .25s}
@@ -282,7 +332,37 @@ nav.tabs svg{width:22px;height:22px}
 </style>
 </head>
 <body>
+<div id="loader" role="status" aria-live="polite"><div class="ld">
+ <svg viewBox="0 0 72 96" aria-hidden="true"><path d="M27 12h18M36 4v8" stroke="#c9b48a" stroke-width="3" stroke-linecap="round"/><rect x="18" y="16" width="36" height="9" rx="3" fill="#c9b48a"/><rect x="20" y="25" width="32" height="52" rx="9" fill="#3a2f1c" stroke="#c9b48a" stroke-width="3"/><g class="fl"><ellipse cx="36" cy="55" rx="9" ry="15" fill="#f3b94e"/><ellipse cx="36" cy="58" rx="4.5" ry="8" fill="#fff3c0"/></g><rect x="18" y="77" width="36" height="9" rx="3" fill="#c9b48a"/></svg>
+ <div class="ldT">The road to Australia</div>
+ <div class="ldBar"><i id="ldI"></i></div>
+ <div class="ldL" id="ldL">Lighting the lantern</div>
+ <button id="ldSkip" type="button">Open the tracker now</button>
+</div></div>
 <iframe id="world" title="A 3D oil-painted world" allow="fullscreen; pointer-lock; gamepad" tabindex="-1"></iframe>
+<script>
+/* start the 3D world as early as possible: autumn wood by day, aurora by night */
+(function(){var d=document.documentElement,f=document.getElementById("world"),hr=new Date().getHours(),force=new URLSearchParams(location.search).get("world");
+ var scene=force==="aurora"||force==="autumn"?force:(hr>=6&&hr<18?"autumn":"aurora");
+ var ok=false;try{ok=!!document.createElement("canvas").getContext("webgl2")}catch(e){}
+ var base=/github\.io$|^127\.0\.0\.1$|^localhost$/.test(location.hostname)?"world/":"https://yashaggarwal85d.github.io/relocation/world/";
+ var coarse=matchMedia("(pointer:coarse)").matches;
+ window.W3E={scene:scene,ok:ok,ready:false,failed:!ok};
+ d.classList.add("loading");
+ var I=document.getElementById("ldI"),L=document.getElementById("ldL");
+ function done(){var l=document.getElementById("loader");if(!l||l.classList.contains("out"))return;l.classList.add("out");d.classList.remove("loading")}
+ window.W3E.done=done;
+ addEventListener("message",function(e){if(e.source!==f.contentWindow||!e.data||typeof e.data!=="object")return;var m=e.data;
+  if(m.channel==="patch-block"&&m.type==="progress"&&isFinite(m.value)){I.style.width=Math.max(4,Math.round(m.value*100))+"%";if(m.label)L.textContent=m.label+"…"}
+  if(m.tracker==="ready"){I.style.width="100%";window.W3E.ready=true;d.classList.add("w3d");setTimeout(done,350)}});
+ if(ok){f.src=base+"index.html?scene="+scene+"&bg&clean"+(coarse?"&quality=low":"");L.textContent="Mixing paint…"}
+ /* if the world can't come, the page still opens, with the painted picture instead */
+ function giveUp(){if(window.W3E.ready)return;window.W3E.failed=true;done();window.W3E.fallback&&window.W3E.fallback()}
+ setTimeout(giveUp,ok?45000:0);
+ /* on a slow connection, let him in early: the 3D world fades in behind the page when it arrives */
+ setTimeout(function(){var b=document.getElementById("ldSkip");if(b&&!window.W3E.ready){b.classList.add("on");b.onclick=giveUp}},9000);
+})();
+</script>
 <div id="dim" aria-hidden="true"></div>
 <canvas id="flies" aria-hidden="true"></canvas>
 <button id="exitPlay" type="button">← Back to the tracker</button>
@@ -292,12 +372,17 @@ nav.tabs svg{width:22px;height:22px}
 <header class="scene" id="top">
 <canvas id="paint" role="img" aria-label="An oil-painted night: an aurora over a snowy peak, two travellers with a lantern at the foot of a lit path that climbs to a warm cabin"></canvas>
 <div class="htxt">
- <h1>The road to Australia</h1>
- <div class="rule cap">Vanshika &amp; Yash</div>
+ <div class="eyebrow cap">Vanshika &amp; Yash · Subclass 189 + 190</div>
+ <h1>The road<br>to Australia</h1>
  <p class="tag">Every step you finish lights another lantern on the path.</p>
- <div class="chips"><span class="chip">Subclass 189 + 190</span><span class="chip">Physiotherapist 252511</span><span class="chip" id="syncChip">Saving…</span></div>
 </div>
-<div class="prog"><b id="pctN">0%</b><span id="pctS">of the path walked</span></div>
+<div class="hcard">
+ <div class="ring" aria-label="Progress"><svg viewBox="0 0 100 100"><defs><linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ff0bd"/><stop offset="1" stop-color="#f0b35a"/></linearGradient></defs><circle class="bg" cx="50" cy="50" r="43" fill="none" stroke-width="9"/><circle class="fg" id="ringFg" cx="50" cy="50" r="43" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="270.2" stroke-dashoffset="270.2"/></svg><div class="c"><b id="pctN">0%</b><span id="pctS">walked</span></div></div>
+ <div class="hnext"><span class="cap">Next deadline</span><b id="hNext" role="button" tabindex="0">—</b><span class="d" id="hNextD"></span></div>
+ <div class="strip"><div class="bar9" id="hStrip"></div><div class="lab"><span>Now: <b id="hStage">—</b></span><span id="hStageN"></span></div></div>
+ <div class="hstats"><div><b id="hDone">0</b><span>steps done</span></div><div><b id="hLeft">0</b><span>steps to go</span></div><div><b id="hGrant">—</b><span>to visa grant</span></div></div>
+ <div class="hact"><button class="btnP" type="button" data-play><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Walk the world</button><a class="btnG" href="#waypoint">See the plan ↓</a><div class="chips"><span class="chip" id="syncChip">Saving…</span></div></div>
+</div>
 <div class="fade"></div>
 </header>
 
@@ -434,34 +519,31 @@ if(window.claude&&claude.use){
 }
 
 /* ---------- hero scene ---------- */
-Paint.init($("#paint"));
-/* ---------- 3D world: autumn wood by day, aurora by night ---------- */
-const W3=(()=>{const f=$("#world"),hr=new Date().getHours(),force=new URLSearchParams(location.search).get("world"),scene=force==="aurora"||force==="autumn"?force:hr>=6&&hr<18?"autumn":"aurora";
-  const coarse=matchMedia("(pointer:coarse)").matches;
-  let gl2=false;try{gl2=!!document.createElement("canvas").getContext("webgl2")}catch(e){}
-  const st={ready:false,want:false,scene,ok:gl2};
-  const base=/github\.io$|^127\.0\.0\.1$|^localhost$/.test(location.hostname)?"world/":"https://yashaggarwal85d.github.io/relocation/world/";
-  if(gl2){f.src=`${base}index.html?scene=${scene}&bg&clean${coarse?"&quality=low":""}`;setTimeout(()=>{if(!st.ready){st.ok=false;if(st.want){stop();toast("The 3D world couldn't load here. Open the GitHub Pages version to play.")}}},90000)}
+/* ---------- 3D world: play / back ---------- */
+const W3=(()=>{const f=$("#world"),E=window.W3E,st={want:false};
+  E.fallback=()=>{document.documentElement.classList.add("paint2d");Paint.init($("#paint"));Paint.setProgress(req.filter(t=>status(t.id)==="done").length/req.length)};
+  if(E.failed&&!E.ready)setTimeout(E.fallback,0);
   const send=m=>{try{f.contentWindow.postMessage(m,"*")}catch(e){}};
   addEventListener("message",e=>{if(e.source!==f.contentWindow||!e.data||typeof e.data!=="object")return;
-    if(e.data.tracker==="ready"){st.ready=true;document.documentElement.classList.add("w3d");document.body.classList.add("wready");setTimeout(()=>Paint.stop(),2400);if(st.want)go()}
+    if(e.data.tracker==="ready"){document.body.classList.add("wready");if(E.failed){document.documentElement.classList.remove("paint2d");setTimeout(()=>Paint.stop(),2400)}if(st.want)go()}
     if(e.data.tracker==="exit")stop()});
+  if(E.ready)document.body.classList.add("wready");
   function go(){document.body.classList.add("playing");send({tracker:"play"});setTimeout(()=>{f.focus();try{f.contentWindow.focus()}catch(e){}},60)}
-  function play(){if(!st.ok){toast("The 3D world needs WebGL 2, which this browser doesn't have.");return}st.want=true;document.body.classList.add("playing");if(st.ready)go()}
+  function play(){if(!E.ok){toast("The 3D world needs WebGL 2, which this browser doesn't have.");return}if(E.failed&&!E.ready){toast("The 3D world couldn't load here. Open the GitHub Pages version to play.");return}st.want=true;document.body.classList.add("playing");if(E.ready)go()}
   function stop(){st.want=false;document.body.classList.remove("playing");send({tracker:"bg"})}
-  $("#playBtn").addEventListener("click",e=>{e.preventDefault();play()});
+  document.querySelectorAll("#playBtn,[data-play]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();play()}));
   $("#exitPlay").addEventListener("click",stop);
   addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("playing"))stop()});
-  return {send,st};
+  return {send};
 })();
 function toast(m){const tt=$("#toast");tt.textContent=m;tt.classList.add("show");clearTimeout(tt._t);tt._t=setTimeout(()=>tt.classList.remove("show"),2600)}
 /* scroll depth: the hero words lift away, panels tip in 3D as they pass, the world's eye tips down */
-const bands=[...document.querySelectorAll(".band")].filter(b=>b.id!=="tasks");let sTick=false;
+const bands=[...document.querySelectorAll(".band")].filter(b=>b.id!=="tasks");let sTick=false,wasDeep=null,lastV=-1;
 function depth(){sTick=false;const y=scrollY,vh=innerHeight,max=Math.max(1,document.documentElement.scrollHeight-vh);
-  const h=$(".htxt");if(h&&y<vh*1.2){h.style.transform=`translate3d(0,${(y*.35).toFixed(1)}px,0)`;h.style.opacity=Math.max(0,1-y/(vh*.7)).toFixed(3)}
+  if(y<vh*1.2){const o=Math.max(0,1-y/(vh*.7)).toFixed(3);$(".htxt").style.transform=`translate3d(0,${(y*.35).toFixed(1)}px,0)`;$(".htxt").style.opacity=o;$(".hcard").style.transform=`translate3d(0,${(y*.18).toFixed(1)}px,0)`;$(".hcard").style.opacity=Math.max(0,1-y/(vh*.85)).toFixed(3)}
   document.documentElement.style.setProperty("--dim",Math.min(.45,y/vh*.45).toFixed(3));
-  if(!RM)for(const b of bands){const r=b.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const k=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/vh));b.style.transform=`perspective(1600px) rotateX(${(k*-7).toFixed(2)}deg) translateZ(${(-Math.abs(k)*40).toFixed(1)}px)`}
-  W3.send({tracker:"scroll",v:Math.min(1,y/max)})}
+  if(!RM){const rs=bands.map(b=>b.getBoundingClientRect());bands.forEach((b,i)=>{const r=rs[i];if(r.bottom<-50||r.top>vh+50)return;const k=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/vh));b.style.transform=`perspective(1600px) rotateX(${(k*-7).toFixed(2)}deg) translateZ(${(-Math.abs(k)*40).toFixed(1)}px)`})}
+  const v=Math.round(Math.min(1,y/max)*200)/200,deep=y>vh*.8;if(v!==lastV||deep!==wasDeep){lastV=v;wasDeep=deep;W3.send({tracker:"scroll",v,deep})}}
 addEventListener("scroll",()=>{if(!sTick){sTick=true;requestAnimationFrame(depth)}},{passive:true});addEventListener("resize",depth);
 /* tilt cards toward the pointer (mouse only) */
 if(matchMedia("(pointer:fine)").matches&&!RM){document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".nc,.rk,.lg,.fact,.node");document.querySelectorAll(".tilt").forEach(x=>{if(x!==c){x.style.setProperty("--rx","0deg");x.style.setProperty("--ry","0deg")}});if(!c)return;c.classList.add("tilt");const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.setProperty("--rx",(-py*10).toFixed(2)+"deg");c.style.setProperty("--ry",(px*12).toFixed(2)+"deg")})}
@@ -473,7 +555,14 @@ function renderHero(){
   animNum($("#pctN"),pct*100,v=>Math.round(v)+"%");
   animNum($("#stDone"),done,v=>Math.round(v));animNum($("#stLeft"),req.length-done,v=>Math.round(v));
   const g=pd(byId.grant.d);$("#stGrant").textContent=Math.max(0,(g.getFullYear()-today.getFullYear())*12+g.getMonth()-today.getMonth())+" months";
-  Paint.setProgress(pct);
+  if(document.documentElement.classList.contains("paint2d"))Paint.setProgress(pct);
+  $("#ringFg").style.strokeDashoffset=(270.2*(1-pct)).toFixed(1);
+  animNum($("#hDone"),done,v=>Math.round(v));animNum($("#hLeft"),req.length-done,v=>Math.round(v));
+  $("#hGrant").textContent=$("#stGrant").textContent;
+  const ph=window.PHASES,pdn=ph.map(p=>{const ts=req.filter(t=>t.p===p.id);return ts.length&&ts.every(t=>status(t.id)==="done")});
+  let ni=pdn.findIndex(d=>!d);if(ni<0)ni=ph.length-1;
+  $("#hStrip").innerHTML=ph.map((p,i)=>`<i class="${pdn[i]?"d":i===ni?"n":""}" title="${esc(p.name)}"></i>`).join("");
+  $("#hStage").textContent=ph[ni].name;$("#hStageN").textContent=`Stage ${ni+1} of ${ph.length} · ${ph[ni].span}`;
 }
 
 /* ---------- countdown ---------- */
@@ -482,11 +571,12 @@ function pickCountdown(){
   const c=[];
   for(const t of T){if(t.opt||status(t.id)==="done")continue;if(t.k==="x"||t.due){const ds=t.id==="book-written"?t.d:(t.due||t.d);const d=pd(ds);if(d>=today)c.push({d,id:t.id,t:t.id==="book-written"?"Written exam applications open":t.t})}}
   c.sort((a,b)=>a.d-b.d);cdT=c[0]||null;
-  if(cdT){$("#cdWhat").textContent=cdT.t;$("#cdWhat").dataset.id=cdT.id;$("#cdWhen").textContent=cdT.d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+  if(cdT){const dd=Math.max(0,Math.ceil((cdT.d-new Date())/864e5));$("#hNext").textContent=cdT.t;$("#hNext").dataset.id=cdT.id;$("#hNextD").innerHTML=`<em>${dd} days</em> · ${cdT.d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}`;$("#cdWhat").textContent=cdT.t;$("#cdWhat").dataset.id=cdT.id;$("#cdWhen").textContent=cdT.d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
 }
 function tick(){if(!cdT)return;let s=Math.max(0,(cdT.d-new Date())/1000);const Dd=Math.floor(s/86400);s-=Dd*86400;const H=Math.floor(s/3600);s-=H*3600;const M=Math.floor(s/60);$("#cdD").textContent=Dd;$("#cdH").textContent=String(H).padStart(2,"0");$("#cdM").textContent=String(M).padStart(2,"0");$("#cdS").textContent=String(Math.floor(s-M*60)).padStart(2,"0")}
 setInterval(tick,1000);
 $("#cdWhat").addEventListener("click",e=>openSheet(e.target.dataset.id));
+$("#hNext").addEventListener("click",e=>openSheet(e.target.dataset.id));$("#hNext").addEventListener("keydown",e=>{if(e.key==="Enter")openSheet(e.target.dataset.id)});
 $("#cdWhat").addEventListener("keydown",e=>{if(e.key==="Enter")openSheet(e.target.dataset.id)});
 
 /* ---------- pathway ---------- */
@@ -566,8 +656,8 @@ function openStage(n){
   $("#shB").innerHTML=`<div class="ready ${d===ids.length?"y":"n"}">${d} of ${ids.length} steps done${n.s?" · "+esc(n.s):""}</div><div><h4>Steps in this stage</h4><div class="plist">${ids.map(p=>{const ps=status(p);return `<button class="pi ${ps==="done"?"ok":""}" data-go="${p}"><span class="who" style="--c:${WHO[byId[p].who][1]}">${WHO[byId[p].who][0]}</span><span class="st">${ps==="done"?"✓ Done":fmtS(byId[p].due||byId[p].d)}</span><span class="pt">${esc(byId[p].t)}</span></button>`}).join("")}</div></div>`;
   show();
 }
-function show(){$("#sheet").classList.add("on");$("#scrim").classList.add("on");$("#shB").scrollTop=0;setTimeout(()=>$("#shX").focus({preventScroll:true}),60)}
-function hide(){$("#sheet").classList.remove("on");$("#scrim").classList.remove("on");cur=null;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+function show(){W3.send({tracker:"pause",on:true});$("#sheet").classList.add("on");$("#scrim").classList.add("on");$("#shB").scrollTop=0;setTimeout(()=>$("#shX").focus({preventScroll:true}),60)}
+function hide(){W3.send({tracker:"pause",on:false});$("#sheet").classList.remove("on");$("#scrim").classList.remove("on");cur=null;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
 $("#shX").addEventListener("click",hide);$("#scrim").addEventListener("click",hide);
 addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
 $("#shB").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){openSheet(g.dataset.go,true);return}const sb=e.target.closest(".sb");if(sb&&cur){if(sb.dataset.s==="done"&&status(cur)!=="done")glow(sb);setStatus(cur,sb.dataset.s)}});
@@ -671,7 +761,7 @@ function fxLoop(t){fc.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p
 const cv=$("#flies"),cx=cv.getContext("2d");let flies=[];
 function sizeFlies(){const dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0);flies=Array.from({length:Math.min(36,Math.round(innerWidth*innerHeight/26000))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.6+.6,v:Math.random()*.25+.08,p:Math.random()*9}))}
 let fliesOn=true;
-function fliesLoop(t){if(fliesOn){cx.clearRect(0,0,innerWidth,innerHeight);for(const f of flies){const a=.25+.45*(.5+.5*Math.sin(t/1100+f.p));cx.fillStyle=`rgba(225,242,236,${a*.8})`;cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill();f.y-=f.v;f.x+=Math.sin(t/2000+f.p)*.25;if(f.y<-5){f.y=innerHeight+5;f.x=Math.random()*innerWidth}}}requestAnimationFrame(fliesLoop)}
+function fliesLoop(t){if(document.documentElement.classList.contains("w3d")){cx.clearRect(0,0,innerWidth,innerHeight);return}if(fliesOn){cx.clearRect(0,0,innerWidth,innerHeight);for(const f of flies){const a=.25+.45*(.5+.5*Math.sin(t/1100+f.p));cx.fillStyle=`rgba(225,242,236,${a*.8})`;cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill();f.y-=f.v;f.x+=Math.sin(t/2000+f.p)*.25;if(f.y<-5){f.y=innerHeight+5;f.x=Math.random()*innerWidth}}}requestAnimationFrame(fliesLoop)}
 document.addEventListener("visibilitychange",()=>fliesOn=!document.hidden);
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(sizeFlies,200)});
 sizeFlies();if(!RM)requestAnimationFrame(fliesLoop);
@@ -687,6 +777,7 @@ const tlIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){$("#track").cl
 requestAnimationFrame(()=>{$("#tl").scrollLeft=Math.max(0,xOf(new Date())-60)});
 depth();
 }
+if("serviceWorker" in navigator&&/github\.io$/.test(location.hostname))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
 </html>

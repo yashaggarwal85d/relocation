@@ -143,7 +143,7 @@ function respawn() {
   animator.enter(animator.locoState({ strafe: false }), 0.1);
 }
 
-const tk = tracker({ input, follow, respawn: () => { respawn(); player.yaw = player.lastYaw = Math.PI; follow.yaw = Math.PI; follow.pivot.set(0, 0, 0); } });
+const tk = tracker({ input, follow, ratio: (r) => { renderer.setPixelRatio(r); fitView(); }, respawn: () => { respawn(); player.yaw = player.lastYaw = Math.PI; follow.yaw = Math.PI; follow.pivot.set(0, 0, 0); } });
 const size = new THREE.Vector2();
 function tick(dt) {
   dt = Math.min(dt, 1 / 20);

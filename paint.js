@@ -299,6 +299,7 @@
 
   /* panel texture: a tile of soft dabs used as a CSS background */
   function panelTexture(colors, size) {
+    if (!BR.length) makeBrushes();
     seed = 41;
     const c = document.createElement("canvas"); c.width = size; c.height = size;
     const g = c.getContext("2d"); g.fillStyle = colors[0]; g.fillRect(0, 0, size, size);
@@ -309,7 +310,7 @@
 
   window.Paint = {
     init(canvas) {
-      makeBrushes(); view = canvas; vctx = canvas.getContext("2d");
+      if (!BR.length) makeBrushes(); view = canvas; vctx = canvas.getContext("2d");
       size();
       let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { const r = view.getBoundingClientRect(); if (Math.abs(r.width - W) > 2 || Math.abs(r.height - H) > 60) size(); }, 250); });
       document.addEventListener("visibilitychange", () => visible = !document.hidden);

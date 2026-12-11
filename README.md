@@ -14,3 +14,7 @@ Fees were checked on 11 Dec 2026 at A$1 ≈ ₹65. Anything marked "est." is an 
 The background and the Play button use the oil-paint demo by Patch (https://patch.gg/blendi/oil-paint; code MIT, art CC0, Rapier Apache-2.0; see world/LICENCE-NOTES.md). `world/` is its built copy; `world-src/` is the source with small additions for this page (`src/tracker.js`: background mode, play/stop messages; touch stick and jump button in `src/figure/input.js`). To rebuild: copy `public/figure/*.glb` from `world/figure/` into `world-src/public/figure/`, then `npm install && npm run build` in `world-src/` and copy `dist/` over `world/`.
 
 Day (6 am to 6 pm local time) shows the autumn wood, night shows the aurora. Add `?world=aurora` or `?world=autumn` to the address to pick one.
+
+## Loading and caching
+
+A full-page loader waits for the 3D world (an "Open the tracker now" button appears after 9 s on slow connections; without WebGL 2 the 2D painting is used). `sw.js` keeps every file on the device after the first visit: the world's hashed files are served from the cache, and the page, data and scripts are refreshed in the background so a change shows on the next visit. Bump `VERSION` in `sw.js` to force a clean cache.

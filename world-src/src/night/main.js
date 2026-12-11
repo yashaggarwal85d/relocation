@@ -147,7 +147,7 @@ const input = new Input(renderer.domElement, { pads: !capture && !q.has('nopad')
 physics.step();
 // he has come up from the south: his tracks are already there behind him
 tracks.lay(crestX, START.z + 16, START.z + 0.4);
-const tk = tracker({ input, follow, respawn: () => { place(spawn.x, spawn.z, Math.PI); follow.yaw = Math.PI; follow.pivot.set(0, 0, 0); } });
+const tk = tracker({ input, follow, ratio: (r) => { renderer.setPixelRatio(r); fitView(); }, respawn: () => { place(spawn.x, spawn.z, Math.PI); follow.yaw = Math.PI; follow.pivot.set(0, 0, 0); } });
 lap('figure');
 
 const frame = createFrame(renderer, shared);
@@ -166,6 +166,7 @@ function applyQuality() {
   drift.geometry.instanceCount = low ? 900 : 2400;
 }
 applyQuality();
+tk.reratio();
 window.patch?.addEventListener?.('qualitychange', applyQuality);
 
 const wind = { x: WIND.x, z: WIND.y };
