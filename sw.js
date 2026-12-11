@@ -1,7 +1,7 @@
 // Device cache for the tracker: the site is static, so everything it loads is kept on the device.
 // Built world files (hashed names, models) are served straight from the cache; the page, its data and
 // scripts are served from the cache too and refreshed in the background, so a change shows on the next visit.
-const VERSION = 'road-v3';
+const VERSION = 'road-v4';
 const CORE = ['./', 'index.html', 'data.js', 'paint.js', 'icon.svg', 'apple-touch-icon.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
