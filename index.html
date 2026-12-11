@@ -232,6 +232,61 @@ main{position:relative;z-index:1;overflow-x:clip}
 .ev.kd{background:none;border-style:dashed;color:var(--mute);cursor:default}
 .lanes{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
 
+/* trail (pathway) */
+.trailbox{position:relative;margin:6px 0 8px}
+.trailbox svg.tr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.tr .base{fill:none;stroke:#ffffff1f;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
+.tr .lit{fill:none;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 6px #f0b35a88);transition:stroke-dashoffset 2.4s cubic-bezier(.3,.8,.2,1)}
+.tr .walk{fill:#fff3c0;filter:drop-shadow(0 0 6px #f0b35a)}
+.stg{position:absolute;transform:translate(-50%,-32px);display:grid;justify-items:center;gap:6px;width:var(--cw);border:0;background:none;color:inherit;cursor:pointer;padding:0;text-align:center;opacity:0;transition:opacity .7s calc(var(--i)*70ms),transform .8s calc(var(--i)*70ms) cubic-bezier(.2,1.3,.4,1)}
+.trailbox.in .stg{opacity:1;transform:translate(-50%,-32px)}
+.trailbox:not(.in) .stg{transform:translate(-50%,-12px)}
+.md{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 20px "Josefin Sans",sans-serif;color:#b9c6c0;background:radial-gradient(circle at 35% 30%,#2c4648,#14272b 70%);box-shadow:inset 0 0 0 2px #ffffff1a,0 10px 18px -10px #000;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.stg:hover .md{transform:translateY(-3px) scale(1.06)}
+.stg.big .md{width:74px;height:74px;font-size:24px}
+.stg.done .md{color:#3b2a12;background:radial-gradient(circle at 38% 32%,#fff6d6,#f6cf6e 42%,#d9893a);box-shadow:0 0 26px #f0b35a77,0 0 0 4px #f0b35a22,0 10px 18px -10px #000}
+.stg.done .md::after{content:"✓";position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#0b1a1c;font:800 13px/22px Nunito,sans-serif;box-shadow:0 0 0 3px var(--paper)}
+.stg.now .md{color:#0b1a1c;background:radial-gradient(circle at 38% 32%,#d6fff0,#6ff0bd 45%,#2fbf8a);box-shadow:0 0 0 0 #46d6a088,0 0 30px #46d6a066;animation:beacon 2.6s ease-out infinite}
+@keyframes beacon{0%{box-shadow:0 0 0 0 #46d6a099,0 0 30px #46d6a066}100%{box-shadow:0 0 0 18px #46d6a000,0 0 30px #46d6a066}}
+.stg .here{order:9;font:700 10px Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#0b1a1c;background:#46d6a0;border-radius:99px;padding:3px 8px;white-space:nowrap}
+.stg .nm{font:700 12.5px/1.2 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#efe7d4;max-width:100%}
+.stg.todo .nm{color:#c9d3cd}
+.stg .dt{font-size:12px;font-weight:700;color:var(--rust);white-space:nowrap}
+.stg.todo .dt{color:#a3b4ac;font-weight:600}
+.stg.done .dt{color:#a6e3a0}
+.stg .sub{font-size:11px;color:#8fa39c;margin-top:-4px}
+@media(max-width:520px){.md{width:52px;height:52px;font-size:17px}.stg.big .md{width:58px;height:58px}.stg{transform:translate(-50%,-26px)!important}.stg .nm{font-size:11px;letter-spacing:.03em}.stg .dt{font-size:11px;white-space:normal}.stg .here{font-size:9px;padding:2px 6px;letter-spacing:.08em}}
+.trailbox.y .stg.now .md{background:radial-gradient(circle at 38% 32%,#e6fbff,#62cfe0 45%,#2b8fa3)}
+/* vertical timeline */
+.tlbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tlbar .lanes{margin:0}
+.dot.kd{background:none;border:2px dashed #8fa39c}
+.vt{max-height:min(620px,72vh);overflow-y:auto;margin:0 calc(-1*clamp(22px,4vw,44px));padding:0 clamp(22px,4vw,44px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;mask-image:linear-gradient(transparent,#000 18px,#000 calc(100% - 28px),transparent)}
+#track{position:relative;padding:14px 0 24px 34px}
+#track::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(#ffffff10,#ffffff26 10%,#ffffff26 90%,#ffffff10)}
+.mo{position:relative;font:700 13px "Josefin Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:18px 0 8px}
+.mo::before{content:"";position:absolute;left:-27px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--rust)}
+.mo.now{color:#46d6a0}.mo.now::before{box-shadow:inset 0 0 0 2px #46d6a0,0 0 12px #46d6a0}
+.mo .yr{color:#8fa39c;margin-left:6px}
+.tday{position:relative;display:flex;align-items:center;gap:8px;margin:12px 0;color:#46d6a0;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.tday::before{content:"";position:absolute;left:-29px;width:16px;height:16px;border-radius:50%;background:#46d6a0;box-shadow:0 0 0 5px #46d6a033,0 0 18px #46d6a0}
+.tday::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#46d6a0aa,transparent)}
+.vi{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:9px 12px 9px 10px;margin:6px 0;border-radius:14px;background:#ffffff08;border:1px solid #ffffff10;cursor:pointer;text-align:left;width:100%;color:inherit;font:inherit;transition:background .3s,transform .3s}
+.vi:hover{background:#ffffff12;transform:translateX(3px)}
+.vi .dd{display:grid;justify-items:center;line-height:1;border-right:1px solid #ffffff14;padding-right:8px}
+.vi .dd b{font:700 20px "Josefin Sans",sans-serif;color:#efe7d4}
+.vi .dd span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#a3b4ac;margin-top:3px}
+.vi .tx{font-size:14px;line-height:1.35;font-weight:600}
+.vi .kn{font-size:11px;color:#a3b4ac;display:flex;gap:6px;align-items:center;margin-top:2px}
+.vi .mk{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.vi.k-x .mk{border-radius:2px;transform:rotate(45deg)}
+.vi.k-m{background:linear-gradient(90deg,#f0b35a1f,#ffffff06);border-color:#f0b35a40}
+.vi.k-m .tx{color:#f6d79a}
+.vi.k-kd{background:none;border-style:dashed;border-color:#ffffff1f;cursor:default}
+.vi.k-kd .tx{color:#c9d3cd;font-weight:600}
+.vi.done{opacity:.55}.vi.done .tx{text-decoration:line-through;text-decoration-color:#6fdc8c88}
+.vi .wh{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);white-space:nowrap}
+.morep{display:block;margin:8px auto 0;color:#a3b4ac}
 /* points */
 .stackbar{position:relative;height:56px;border-radius:14px;background:var(--paper2);display:flex;margin-top:30px}
 .seg{height:100%;display:grid;place-items:center;font:700 14px "Josefin Sans",sans-serif;color:#0b1a1c;width:0;transition:width 1.6s cubic-bezier(.2,.9,.2,1),opacity .6s;overflow:hidden;white-space:nowrap;border-right:2px solid var(--paper)}
@@ -398,12 +453,12 @@ nav.tabs svg{width:22px;height:22px}
 </div></section>
 
 <section class="band" id="path"><div class="plate">
- <div class="ph rv"><div class="cap">The pathway</div><h2>Lantern by lantern</h2><p>Tap any stage to see its steps. Stages glow as you finish them.</p></div>
- <div class="lane"><span class="dot" style="background:var(--her)"></span>Vanshika: APEP to PR</div>
- <div class="flow" id="flowHer"></div>
- <div class="lane"><span class="dot" style="background:var(--yash)"></span>Yash: partner points</div>
- <div class="flow" id="flowYash"></div>
- <p class="feeds">Yash's English and ACS go into Vanshika's EOI and the visa. Without both she loses 5 of the 10 partner points.</p>
+ <div class="ph rv"><div class="cap">The pathway</div><h2>Lantern by lantern</h2><p>One winding trail from here to landing. Each lantern is a stage with its date; lit ones are done, the glowing ring is where you are now. Tap any lantern for its steps.</p></div>
+ <div class="lane"><span class="dot" style="background:var(--her)"></span>Vanshika's trail: APEP to PR</div>
+ <div class="trailbox" id="flowHer"></div>
+ <div class="lane"><span class="dot" style="background:var(--yash)"></span>Yash's trail: partner points</div>
+ <div class="trailbox y" id="flowYash"></div>
+ <p class="feeds">Yash's trail joins Vanshika's at the EOI: his Competent English and ACS add 10 partner points. Without both she gets only 5.</p>
 </div></section>
 
 <section class="band" id="next"><div class="plate">
@@ -423,9 +478,9 @@ nav.tabs svg{width:22px;height:22px}
 </div></section>
 
 <section class="band" id="dates"><div class="plate">
- <div class="ph rv"><div class="cap">Timeline</div><h2>The road ahead</h2><p>Swipe sideways. Diamonds are exams and deadlines, gold pills are milestones, dashed pills are fixed dates. Tap one for details.</p></div>
- <div class="tl" id="tl"><div class="track" id="track"></div></div>
- <div class="lanes"><span><span class="dot" style="background:var(--her)"></span> Vanshika</span><span><span class="dot" style="background:var(--yash)"></span> Yash</span><span><span class="dot" style="background:var(--both)"></span> Both</span></div>
+ <div class="ph rv"><div class="cap">Timeline</div><h2>The road ahead</h2><p>Every exam, deadline and milestone in order, month by month. Tap one for details.</p></div>
+ <div class="tlbar"><div class="lanes"><span><span class="dot" style="background:var(--her)"></span> Vanshika</span><span><span class="dot" style="background:var(--yash)"></span> Yash</span><span><span class="dot" style="background:var(--both)"></span> Both</span><span><span class="dot kd"></span> Fixed date</span></div><button class="f" id="tlPast" type="button" aria-pressed="false">Show done</button></div>
+ <div class="vt" id="tl"><div id="track"></div></div>
 </div></section>
 
 <section class="band" id="points"><div class="plate" id="ptsBox">
@@ -588,10 +643,36 @@ const FLOW_HER=[
  {l:"AHPRA registration",ids:["good-standing","ahpra"]},{l:"EOI 80 → 85",ids:["eoi","state-roi","pts85"]},
  {l:"Invitation",ids:["invite"]},{l:"Visa lodged",ids:["forms","pcc","visa","medicals"]},{l:"PR granted",ids:["grant"],c:1},{l:"Landed",ids:["land"],c:1}];
 const FLOW_YASH=[{l:"Reference letters",ids:["y-refs","y-docs"]},{l:"English: Competent",s:"PTE / IELTS",ids:["y-eng"]},{l:"ACS 261313",s:"Jun – Aug 2027",ids:["y-acs","y-acs-out"]},{l:"+10 partner points",ids:["y-eng","y-acs-out"],c:1}];
-const trail=i=>`<svg class="trail" style="--i:${i}" viewBox="0 0 40 14" aria-hidden="true"><circle cx="5" cy="7" r="2.5"/><circle class="m" cx="15" cy="7" r="2.5"/><circle cx="25" cy="7" r="2.5"/><path d="M31 2l7 5-7 5" fill="none" stroke="#e7c35a" stroke-width="2.4" stroke-linecap="round"/></svg>`;
-function flowHTML(list,key){let found=false;return list.map((n,i)=>{const ss=n.ids.map(status),done=ss.every(s=>s==="done");let cls=done?"done":"todo";if(!done&&!found){cls="now";found=true}
-  return (i?trail(i*2-1):"")+`<button class="node ${n.c?"circ":""} ${cls}" style="--i:${i*2}" data-flow="${key}:${i}">${esc(n.l)}${n.s?`<small>${esc(n.s)}</small>`:""}</button>`}).join("")}
-document.addEventListener("click",e=>{const n=e.target.closest(".node");if(!n)return;const[k,i]=n.dataset.flow.split(":");openStage((k==="h"?FLOW_HER:FLOW_YASH)[+i])});
+/* the trail: lanterns placed on a serpentine path that winds row by row */
+const mon=d=>d.toLocaleDateString("en-GB",{month:"short",year:"numeric"}),dmy=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+function stageDate(n){const ts=n.ids.map(id=>byId[id]).filter(Boolean);const key=ts.filter(t=>t.k==="x"||t.k==="m").pop();
+  if(key&&ts.length<=3&&(key.k==="x"||n.c))return dmy(pd(key.d));
+  const ds=ts.map(t=>pd(t.d)).sort((a,b)=>a-b);if(!ds.length)return"";const a=mon(ds[0]),b=mon(ds[ds.length-1]);
+  if(a===b)return a;const[am,ay]=a.split(" "),[bm,by]=b.split(" ");return ay===by?`${am} – ${bm} ${by}`:`${a} – ${b}`}
+const TR_SUB={"Clinical Workshop":"Melbourne","Skills Assessment":"A$1,674","English: Competent":"PTE / IELTS","ACS 261313":"A$1,551"};
+function trailHTML(list,key,box){
+  const W=box.clientWidth||340,cols=Math.max(3,Math.min(6,Math.floor(W/(W<520?100:122)))),cw=W/cols,RH=W<520?172:150,n=list.length,rows=Math.ceil(n/cols);
+  let found=false;const pts=[];
+  const nodes=list.map((st,i)=>{const r=Math.floor(i/cols),c0=i%cols,c=r%2?cols-1-c0:c0,x=cw*(c+.5),y=56+r*RH;pts.push([x,y]);
+    const done=st.ids.every(id=>status(id)==="done");let cls=done?"done":"todo";if(!done&&!found){cls="now";found=true}
+    const sub=TR_SUB[st.l]?`<span class="sub">${esc(TR_SUB[st.l])}</span>`:"";
+    return `<button class="stg ${cls} ${st.c?"big":""}" style="left:${x.toFixed(1)}px;top:${y}px;--i:${i};--cw:${Math.min(cw-4,150).toFixed(0)}px" data-flow="${key}:${i}">${cls==="now"?'<span class="here">You are here</span>':""}<span class="md">${done?"":i+1}</span><span class="nm">${esc(st.l)}</span><span class="dt">${esc(stageDate(st))}</span>${sub}</button>`});
+  /* a smooth path through the lanterns, bulging outward at each turn */
+  const P2=[];pts.forEach((p,i)=>{P2.push(p);const nx=pts[i+1];if(nx&&nx[1]!==p[1]){const out=p[0]>W/2?Math.min(W-4,p[0]+cw*.42):Math.max(4,p[0]-cw*.42);P2.push([out,(p[1]+nx[1])/2])}});
+  let d=`M${P2[0][0].toFixed(1)} ${P2[0][1]}`;for(let i=0;i<P2.length-1;i++){const p0=P2[i-1]||P2[i],p1=P2[i],p2=P2[i+1],p3=P2[i+2]||p2;
+    d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)},${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)},${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
+  const litTo=list.findIndex(st=>!st.ids.every(id=>status(id)==="done"));const litIdx=litTo<0?n-1:litTo;
+  box.style.height=(56+(rows-1)*RH+104)+"px";
+  return `<svg class="tr" aria-hidden="true"><defs><linearGradient id="trG${key}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6cf6e"/><stop offset="1" stop-color="#46d6a0"/></linearGradient></defs><path class="base" d="${d}"/><path class="lit" d="${d}" stroke="url(#trG${key})" data-to="${litIdx}"/></svg>`+nodes.join("");
+}
+/* the lit part of the path runs from the first lantern to the one you are at */
+function lightTrail(box){const lit=box.querySelector(".lit"),base=box.querySelector(".base");if(!lit)return;const total=lit.getTotalLength();
+  const stg=[...box.querySelectorAll(".stg")],to=+lit.dataset.to,tgt=stg[to];let len=0;
+  if(tgt){const tx=parseFloat(tgt.style.left),ty=parseFloat(tgt.style.top);let best=1e9;for(let l=0;l<=total;l+=4){const p=lit.getPointAtLength(l),dd=(p.x-tx)**2+(p.y-ty)**2;if(dd<best){best=dd;len=l}}}
+  lit.style.strokeDasharray=total+" "+total;lit.style.strokeDashoffset=box.classList.contains("in")?total-len:total;lit.dataset.len=total-len}
+function renderTrails(){[["#flowHer",FLOW_HER,"h"],["#flowYash",FLOW_YASH,"y"]].forEach(([sel,l,k])=>{const b=$(sel);b.innerHTML=trailHTML(l,k,b);lightTrail(b)})}
+let trW=0;addEventListener("resize",()=>{const w=$("#flowHer").clientWidth;if(Math.abs(w-trW)>20){trW=w;renderTrails()}});
+document.addEventListener("click",e=>{const n=e.target.closest(".stg");if(!n)return;const[k,i]=n.dataset.flow.split(":");openStage((k==="h"?FLOW_HER:FLOW_YASH)[+i])});
 
 /* ---------- tasks ---------- */
 let filt="all",q="";
@@ -675,20 +756,25 @@ function renderNext(){
 $("#nextList").addEventListener("click",e=>{const c=e.target.closest(".nc");if(c)openSheet(c.dataset.id)});
 
 /* ---------- timeline ---------- */
-const MW=96,T0=new Date(2026,9,1),T1=new Date(2029,4,1);
-const xOf=d=>((d.getFullYear()-T0.getFullYear())*12+d.getMonth()-T0.getMonth()+(d.getDate()-1)/31)*MW;
+let tlPast=false;
 function renderTimeline(){
-  let h="";
-  for(let d=new Date(T0);d<T1;d.setMonth(d.getMonth()+1)){const jan=d.getMonth()===0;h+=`<div class="month${jan?" y":""}" style="left:${xOf(d)}px;width:${MW}px">${d.toLocaleDateString("en-GB",{month:"short"})}${jan||d.getTime()===T0.getTime()?" "+d.getFullYear():""}</div>`}
-  const items=T.filter(t=>t.k||t.due).map(t=>({id:t.id,x:xOf(pd(t.due&&t.k!=="m"&&t.id!=="book-written"?t.due:t.d)),t:t.t.length>34?t.t.slice(0,32)+"…":t.t,c:WHO[t.who][1],cls:(t.k||"x")+(status(t.id)==="done"?" done":"")}));
-  for(const k of KD)items.push({x:xOf(pd(k.d)),t:k.t,c:"#6f8a84",cls:"kd"});
-  items.sort((a,b)=>a.x-b.x);const rows=[],RH=32,top=48;
-  for(const it of items){const w=it.t.length*6.6+30;let r=rows.findIndex(e=>e<it.x-6);if(r<0){r=rows.length;rows.push(0)}rows[r]=it.x+w;it.r=r}
-  const tr=$("#track");tr.style.height=Math.max(240,top+rows.length*RH+16)+"px";tr.style.width=xOf(T1)+"px";
-  h+=items.map((it,i)=>`<div class="ev ${it.cls}" ${it.id?`data-id="${it.id}" role="button" tabindex="0"`:""} style="left:${it.x}px;top:${top+it.r*RH}px;--c:${it.c};transition-delay:${Math.min(i*25,900)}ms"><i></i>${esc(it.t)}</div>`).join("");
-  h+=`<div class="today" style="left:${xOf(new Date())}px"></div>`;tr.innerHTML=h;
+  const items=T.filter(t=>t.k||t.due).map(t=>{const d=pd(t.due&&t.k!=="m"&&t.id!=="book-written"?t.due:t.d);return{id:t.id,d,t:t.t,who:t.who,c:WHO[t.who][1],cls:"k-"+(t.k||"x")+(status(t.id)==="done"?" done":"")}});
+  for(const k of KD){const d=pd(k.d);if(items.some(it=>Math.abs(it.d-d)<3*864e5))continue;items.push({d,t:k.t,cls:"k-kd",c:"#8fa39c"})}
+  items.sort((a,b)=>a.d-b.d);
+  const now=new Date(),som=new Date(now.getFullYear(),now.getMonth(),1);
+  const past=items.filter(it=>it.d<som||(it.cls.includes("done")&&it.d<now)),show=tlPast?items:items.filter(it=>!past.includes(it));
+  let h="",lastM="",todayDone=false;
+  for(const it of show){const mk=it.d.getFullYear()*12+it.d.getMonth();
+    if(!todayDone&&it.d>=now){todayDone=true;h+=`<div class="tday">Today · ${dmy(now)}</div>`}
+    if(mk+""!==lastM){lastM=mk+"";const cur=it.d.getFullYear()===now.getFullYear()&&it.d.getMonth()===now.getMonth();h+=`<div class="mo ${cur?"now":""}">${it.d.toLocaleDateString("en-GB",{month:"long"})}<span class="yr">${it.d.getFullYear()}</span></div>`}
+    const who=it.who?`<span class="wh" style="--c:${it.c}">${WHO[it.who][0]}</span>`:"";
+    const kind=it.cls.startsWith("k-m")?"Milestone":it.cls.startsWith("k-x")?"Exam or deadline":"Fixed date";
+    h+=`<button class="vi ${it.cls}" ${it.id?`data-id="${it.id}"`:'tabindex="-1"'} style="--c:${it.c}" type="button"><span class="dd"><b>${it.d.getDate()}</b><span>${it.d.toLocaleDateString("en-GB",{month:"short"})}</span></span><span><span class="tx">${esc(it.t)}</span><span class="kn"><span class="mk"></span>${kind}</span></span>${who}</button>`}
+  if(!todayDone)h+=`<div class="tday">Today · ${dmy(now)}</div>`;
+  $("#track").innerHTML=h;$("#tlPast").textContent=tlPast?"Hide done":`Show done (${past.length})`;$("#tlPast").setAttribute("aria-pressed",tlPast);
 }
-$("#track").addEventListener("click",e=>{const v=e.target.closest(".ev[data-id]");if(v)openSheet(v.dataset.id)});
+$("#track").addEventListener("click",e=>{const v=e.target.closest(".vi[data-id]");if(v)openSheet(v.dataset.id)});
+$("#tlPast").addEventListener("click",()=>{tlPast=!tlPast;renderTimeline();if(tlPast){const t=$("#track .tday");if(t)$("#tl").scrollTop=t.offsetTop-60}else $("#tl").scrollTop=0});
 
 /* ---------- points ---------- */
 function renderPoints(){
@@ -739,7 +825,7 @@ const RISKS=[
 $("#riskList").innerHTML=RISKS.map((r,i)=>`<div class="rk rv ${r.hot?"hot":""}" style="transition-delay:${i*70}ms"><h3>${r.hot?'<span class="dot" style="background:var(--rust)"></span>':""}${esc(r.h)}</h3><p>${esc(r.p)}</p></div>`).join("");
 
 /* ---------- reveal + nav ---------- */
-const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;e.target.classList.add("in");io.unobserve(e.target);grow()}},{threshold:.12});
+const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;e.target.classList.add("in");if(e.target.classList.contains("trailbox")){const l=e.target.querySelector(".lit");if(l)setTimeout(()=>l.style.strokeDashoffset=l.dataset.len,250)}io.unobserve(e.target);grow()}},{threshold:.12});
 function observe(sel){document.querySelectorAll(sel).forEach(e=>{if(!e.classList.contains("in"))io.observe(e)})}
 const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id=e.target.id==="waypoint"?"top":e.target.id==="next"?"path":e.target.id==="risks"?"money":e.target.id;document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.s===id))}},{rootMargin:"-45% 0px -50% 0px"});
 ["top","waypoint","path","next","tasks","dates","points","money","risks"].forEach(id=>navIO.observe(document.getElementById(id)));
@@ -768,13 +854,13 @@ sizeFlies();if(!RM)requestAnimationFrame(fliesLoop);
 
 /* ---------- render ---------- */
 function renderAll(){
-  $("#flowHer").innerHTML=flowHTML(FLOW_HER,"h");$("#flowYash").innerHTML=flowHTML(FLOW_YASH,"y");
+  renderTrails();
   renderTasks();renderHero();pickCountdown();tick();renderNext();renderTimeline();renderPoints();renderMoney();
 }
 renderAll();
-observe(".rv");observe(".flow");io.observe($("#ptsBox"));io.observe($("#moneyBox"));
-const tlIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){$("#track").classList.add("in");tlIO.disconnect()}},{threshold:.1});tlIO.observe($("#track"));
-requestAnimationFrame(()=>{$("#tl").scrollLeft=Math.max(0,xOf(new Date())-60)});
+observe(".rv");observe(".trailbox");io.observe($("#ptsBox"));io.observe($("#moneyBox"));
+
+
 depth();
 }
 if("serviceWorker" in navigator&&/github\.io$/.test(location.hostname))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
