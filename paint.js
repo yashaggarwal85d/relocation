@@ -284,7 +284,8 @@
   }
 
   let running = false, visible = true;
-  function loop(t) { if (visible) frame(t); if (!RM) requestAnimationFrame(loop); }
+  let stopped = false;
+  function loop(t) { if (stopped) return; if (visible) frame(t); if (!RM) requestAnimationFrame(loop); }
   function size() {
     const r = view.getBoundingClientRect();
     W = Math.max(320, Math.round(r.width)); H = Math.max(480, Math.round(r.height));
@@ -316,6 +317,7 @@
       if (!running) { running = true; if (RM) frame(0); else requestAnimationFrame(loop); }
     },
     setProgress(p) { progress = p; if (RM) { shownProgress = p; frame(0); } },
+    stop() { stopped = true; },
     texture: panelTexture
   };
 })();

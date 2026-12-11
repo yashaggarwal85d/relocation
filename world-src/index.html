@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>Oil paint</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { margin: 0; height: 100%; background: #1c1512; overflow: hidden; }
+      #view, #view canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+      #loading { position: fixed; inset: 0; display: grid; place-items: center; color: #d9b98a; font: 15px/1.4 Georgia, serif; letter-spacing: 0.08em; }
+      #hint { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); color: #f3e3c3; font: 14px/1.4 Georgia, serif; letter-spacing: 0.04em;
+        background: rgba(28, 20, 18, 0.55); padding: 8px 16px; border-radius: 3px; transition: opacity 2s; pointer-events: none; white-space: nowrap; }
+      #hint.faded { opacity: 0; }
+      #hint.off { display: none; }
+      html[data-scene='aurora'] body { background: #061219; }
+      html[data-scene='aurora'] #loading { color: #9fd8c4; }
+      #scenes { position: fixed; left: 18px; bottom: 18px; display: flex; gap: 6px; }
+      #scenes button { font: 13px/1 Georgia, serif; letter-spacing: 0.04em; color: #f3e3c3; background: rgba(28, 20, 18, 0.55); border: 1px solid rgba(243, 227, 195, 0.25);
+        padding: 8px 12px; border-radius: 3px; cursor: pointer; }
+      #scenes button.on { background: rgba(243, 227, 195, 0.9); color: #1c1512; cursor: default; }
+      /* the tracker page: background mode shows no words, play mode has a stick and a jump button on touch screens */
+      html.bg #hint, html.bg #loading, html.bg #touch { display: none; }
+      #touch { display: none; }
+      @media (pointer: coarse) { #touch { display: block; } #hint { display: none; } }
+      #stick { position: fixed; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; border: 2px solid rgba(243, 227, 195, 0.45); background: rgba(10, 20, 24, 0.25); opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+      #stick i { position: absolute; left: 36px; top: 36px; width: 40px; height: 40px; border-radius: 50%; background: rgba(243, 227, 195, 0.8); }
+      #jump { position: fixed; right: 22px; bottom: calc(26px + env(safe-area-inset-bottom)); width: 74px; height: 74px; border-radius: 50%; border: 2px solid rgba(243, 227, 195, 0.5); background: rgba(10, 20, 24, 0.4); color: #f3e3c3; font: 14px Georgia, serif; }
+      #touchHint { position: fixed; left: 50%; top: calc(64px + env(safe-area-inset-top)); transform: translateX(-50%); color: #f3e3c3; font: 13px Georgia, serif; background: rgba(28, 20, 18, 0.55); padding: 6px 12px; border-radius: 3px; white-space: nowrap; animation: fadeHint 1s 7s forwards; pointer-events: none; }
+      @keyframes fadeHint { to { opacity: 0; } }
+    </style>
+  </head>
+  <body>
+    <div id="view"></div>
+    <div id="loading">Mixing paint</div>
+    <div id="scenes"><button data-scene="aurora" tabindex="-1">Aurora</button><button data-scene="autumn" tabindex="-1">Autumn wood</button></div>
+    <div id="touch"><div id="stick"><i></i></div><button id="jump" tabindex="-1">Jump</button><div id="touchHint">Left thumb walks · drag right side to look</div></div>
+    <div id="hint">Click to look · WASD move · Shift sprint · Space jump · wheel to step back</div>
+    <script type="module" src="/src/boot.js"></script>
+  </body>
+</html>
