@@ -17,7 +17,7 @@ window.PHASES = [
 window.TASKS = [
   // ---------- p0 done ----------
   { id: "iap", p: "p0", who: "her", t: "IAP full Annual Certificate of Membership", d: "2026-11-15", where: "IAP portal", inr: 3000, est: 1, done: 1, n: "APC needs the full certificate for India-trained physios; provisional is not accepted." },
-  { id: "dcpot-prov", p: "p0", who: "her", t: "DCPOT registration (provisional)", d: "2026-10-30", where: "Delhi Council for Physiotherapy & Occupational Therapy", inr: 0, done: 1, n: "Her legal licence to practise in Delhi. Still to be made permanent (see Groundwork)." },
+  { id: "dcpot-prov", p: "p0", who: "her", t: "DCPOT registration (provisional)", d: "2026-07-27", where: "Delhi Council for Physiotherapy & Occupational Therapy", inr: 0, done: 1, n: "Her legal licence to practise in Delhi. Still to be made permanent (see Groundwork)." },
   { id: "elig", p: "p0", who: "her", t: "APC Eligibility Assessment", d: "2026-12-03", where: "APC candidate portal", aud: 1170, done: 1, k: "m", l: "https://physiocouncil.com.au/for-physiotherapists/assessment-for-registration/eligibility-assessment/" },
   { id: "cst", p: "p0", who: "her", t: "Cultural Safety Training", d: "2026-12-05", where: "APC online, self-paced", aud: 242, done: 1 },
   { id: "interim", p: "p0", who: "her", t: "APC Interim Certificate received", d: "2026-12-10", where: "APC", inr: 0, done: 1, k: "m", n: "Valid 2 years (to about Dec 2028). APC can reissue it if it runs out mid-pathway. Unlocks supervised-practice jobs (482 backup)." },
@@ -87,7 +87,7 @@ window.TASKS = [
   { id: "good-standing", p: "p5", who: "her", t: "Request DCPOT and IAP good-standing certificates, sent directly to AHPRA", d: "2027-12-01", where: "DCPOT + IAP", inr: 3000, est: 1, n: "Must be issued within 3 months of her AHPRA application. If AHPRA decides more than 6 months after the certificate date, she needs a new one." },
   { id: "skills-out", p: "p5", who: "her", t: "Skills assessment outcome", d: "2028-01-31", where: "APC", inr: 0, est: 1, k: "m" },
   { id: "ahpra", p: "p5", who: "her", t: "Apply for AHPRA general registration", d: "2028-02-01", where: "AHPRA online", inr: 46000, est: 1, n: "Application fee plus A$211 a year. So clinics can hire her as soon as PR is granted.", l: "https://www.physiotherapyboard.gov.au/Registration/Overseas-Practitioners.aspx" },
-  { id: "marn", p: "p5", who: "both", t: "Registered migration agent (check the MARN) reviews every points claim before the EOI", d: "2028-01-20", due: "2028-02-04", where: "Video call", aud: 300, est: 1, k: "x", n: "Ask them to confirm: her experience from 7 Apr 2025 counts (and whether DCPOT registration timing matters), Yash's degree and English partner points, the new pass mark and 190 state group." },
+  { id: "marn", p: "p5", who: "both", t: "Registered migration agent (check the MARN) reviews every points claim before the EOI", d: "2028-01-20", due: "2028-02-04", where: "Video call", aud: 300, est: 1, k: "x", n: "Ask them to confirm: her experience from 7 Apr 2025 counts even though DCPOT registration dates from 27 Jul 2026 (if not, the 20 points arrive on 27 Jul 2028), Yash's degree and English partner points, the new pass mark and 190 state group." },
   { id: "eoi", p: "p5", who: "her", t: "Lodge the EOI: 189 + 190 (South Australia) at about 130 points", d: "2028-02-05", where: "SkillSelect, inside ImmiAccount", inr: 0, k: "x", n: "Scored under the new points test. Claim partner points with Yash's degree and English. Free to lodge.", l: "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect" },
   { id: "state-roi", p: "p5", who: "her", t: "Check whether South Australia needs a separate ROI (offshore physios are picked from EOIs); Tasmania is unlikely without a Tasmanian job offer", d: "2028-02-10", where: "migration.sa.gov.au", inr: 0, l: "https://migration.sa.gov.au/" },
   { id: "watch", p: "p5", who: "both", t: "Watch each invitation round and the new physio cutoff (the old 75 no longer applies)", d: "2028-03-01", where: "SkillSelect rounds", inr: 0, l: "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/invitation-rounds" },
@@ -148,6 +148,7 @@ window.KEYDATES = [
   { d: "2027-07-20", t: "Sep sitting window closes" },
   { d: "2027-10-19", t: "Dec sitting window closes" },
   { d: "2027-12-02", t: "Fallback written exam" },
+  { d: "2028-07-27", t: "2 years since DCPOT registration (fallback date for her +20 experience points)" },
   { d: "2028-12-10", t: "Interim Certificate expires (approx.)" }
 ];
 
