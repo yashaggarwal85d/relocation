@@ -458,7 +458,7 @@ nav.tabs svg{width:22px;height:22px}
  <div class="trailbox" id="flowHer"></div>
  <div class="lane"><span class="dot" style="background:var(--yash)"></span>Yash's trail: partner points</div>
  <div class="trailbox y" id="flowYash"></div>
- <p class="feeds">Yash's trail joins Vanshika's at the EOI: his Competent English and ACS add 10 partner points. Without both she gets only 5.</p>
+ <p class="feeds">Yash's trail joins Vanshika's at the EOI: his degree earns 5 partner points, 10 with Proficient English and 15 with Superior.</p>
 </div></section>
 
 <section class="band" id="next"><div class="plate">
@@ -640,16 +640,16 @@ const FLOW_HER=[
  {l:"Written Assessment",s:"10 Jun 2027",ids:["book-written","compat","written"]},{l:"Capability Assessment",s:"Aug – Sep 2027",ids:["cap-book","cap-prep","capability"]},
  {l:"Clinical Workshop",s:"Melbourne",ids:["ws-book","visitor","flights-ws","stay-ws","workshop"]},{l:"Final Certificate",ids:["final-cert"],c:1},
  {l:"Skills Assessment",s:"A$1,674",ids:["exp-letter","skills-pr","skills-out"]},{l:"English 8+ & NAATI",ids:["eng-test","naati"]},
- {l:"AHPRA registration",ids:["good-standing","ahpra"]},{l:"EOI 80 → 85",ids:["eoi","state-roi","pts85"]},
+ {l:"AHPRA registration",ids:["good-standing","ahpra"]},{l:"EOI ~130 points",ids:["eoi","state-roi"]},
  {l:"Invitation",ids:["invite"]},{l:"Visa lodged",ids:["forms","pcc","visa","medicals"]},{l:"PR granted",ids:["grant"],c:1},{l:"Landed",ids:["land"],c:1}];
-const FLOW_YASH=[{l:"Reference letters",ids:["y-refs","y-docs"]},{l:"English: Competent",s:"PTE / IELTS",ids:["y-eng"]},{l:"ACS 261313",s:"Jun – Aug 2027",ids:["y-acs","y-acs-out"]},{l:"+10 partner points",ids:["y-eng","y-acs-out"],c:1}];
+const FLOW_YASH=[{l:"Degree + documents",ids:["y-docs"]},{l:"English: Proficient+",s:"PTE / IELTS",ids:["y-eng"]},{l:"+10 to +15 partner points",ids:["y-docs","y-eng"],c:1}];
 /* the trail: lanterns placed on a serpentine path that winds row by row */
 const mon=d=>d.toLocaleDateString("en-GB",{month:"short",year:"numeric"}),dmy=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
 function stageDate(n){const ts=n.ids.map(id=>byId[id]).filter(Boolean);const key=ts.filter(t=>t.k==="x"||t.k==="m").pop();
-  if(key&&ts.length<=3&&(key.k==="x"||n.c))return dmy(pd(key.d));
-  const ds=ts.map(t=>pd(t.d)).sort((a,b)=>a-b);if(!ds.length)return"";const a=mon(ds[0]),b=mon(ds[ds.length-1]);
-  if(a===b)return a;const[am,ay]=a.split(" "),[bm,by]=b.split(" ");return ay===by?`${am} – ${bm} ${by}`:`${a} – ${b}`}
-const TR_SUB={"Clinical Workshop":"Melbourne","Skills Assessment":"A$1,674","English: Competent":"PTE / IELTS","ACS 261313":"A$1,551"};
+  if(key&&(key.k==="x"||n.c))return dmy(pd(key.d));
+  const ds=ts.map(t=>pd(t.d)).sort((a,b)=>a-b);if(!ds.length)return"";const a=dmy(ds[0]),b=dmy(ds[ds.length-1]);
+  if(a===b)return a;const[ad,am,ay]=a.split(" "),[bd,bm,by]=b.split(" ");return ay===by?(am===bm?`${ad} – ${bd} ${bm} ${by}`:`${ad} ${am} – ${b}`):`${a} – ${b}`}
+const TR_SUB={"Clinical Workshop":"Melbourne","Skills Assessment":"A$1,674","English: Proficient+":"Superior = +15"};
 function trailHTML(list,key,box){
   const W=box.clientWidth||340,cols=Math.max(3,Math.min(6,Math.floor(W/(W<520?100:122)))),cw=W/cols,RH=W<520?172:170,n=list.length,rows=Math.ceil(n/cols);
   let found=false;const pts=[];
@@ -779,20 +779,21 @@ $("#tlPast").addEventListener("click",()=>{tlPast=!tlPast;renderTimeline();if(tl
 /* ---------- points ---------- */
 function renderPoints(){
   const S=id=>status(id)==="done";
-  const segs=[{l:"Age 25–32",p:30,ok:true,c:"#c49a7a",st:"Locked in until Jul 2034"},{l:"Bachelor degree",p:15,ok:true,c:"#7fd08a",st:"Locked in"},
-   {l:"Superior English",p:20,ok:S("eng-test"),c:"#ff8a6b",st:"Needs her 8+ English test"},{l:"Partner skills",p:10,ok:S("y-eng")&&S("y-acs-out"),c:"#62cfe0",st:"Needs Yash's English + ACS"},
-   {l:"NAATI CCL",p:5,ok:S("naati"),c:"#f0b35a",st:"Needs a NAATI pass"},{l:"3 yrs experience",p:5,ok:today>=pd("2028-04-07"),c:"#e7c35a",st:"Automatic on 7 Apr 2028"},{l:"190 nomination",p:5,ok:false,c:"#9fb8ff",st:"Only on a 190"}];
-  const MAX=90,now=segs.filter(s=>s.ok).reduce((a,s)=>a+s.p,0);
+  const segs=[{l:"Age 21–29",p:40,ok:true,c:"#c49a7a",st:"Locked in until Jul 2031"},{l:"Bachelor degree",p:20,ok:true,c:"#7fd08a",st:"Locked in"},
+   {l:"Superior English",p:40,ok:S("eng-test"),c:"#ff8a6b",st:"Needs her 8+ English test"},{l:"2 yrs experience",p:20,ok:today>=pd("2027-04-07"),c:"#e7c35a",st:"Automatic on 7 Apr 2027"},
+   {l:"NAATI CCL",p:5,ok:S("naati"),c:"#f0b35a",st:"Needs a NAATI pass"},{l:"Partner: Yash's degree",p:5,ok:true,c:"#3fa9bd",st:"Locked in"},
+   {l:"Partner: Yash's English",p:5,ok:S("y-eng"),c:"#62cfe0",st:"Proficient +5, Superior +10"},{l:"190 nomination",p:5,ok:false,c:"#9fb8ff",st:"Only on a 190; 5 to 25 by state"}];
+  const MAX=150,now=segs.filter(s=>s.ok).reduce((a,s)=>a+s.p,0);
   animNum($("#ptsNow"),now,v=>Math.round(v));
-  $("#ptsSub").textContent=now>=80?"points secured. Target reached.":`points secured of the 80 target, ${80-now} to go`;
-  $("#stack").innerHTML=segs.map(s=>`<div class="seg ${s.ok?"":"lock"}" data-w="${s.p/MAX*100}" style="background:${s.c}">${s.p}</div>`).join("")+[[75,"Cutoff 75","lo"],[80,"Target 80",""]].map(([v,l,c])=>`<div class="cut ${c}" style="left:${v/MAX*100}%"><span>${l}</span></div>`).join("");
-  $("#axis").innerHTML=[0,30,45,65,75,85,90].map(v=>`<span style="left:${v/MAX*100}%">${v}</span>`).join("");
+  $("#ptsSub").textContent=now>=130?"points secured. Target reached.":`points secured of the 130 target, ${130-now} to go`;
+  $("#stack").innerHTML=segs.map(s=>`<div class="seg ${s.ok?"":"lock"}" data-w="${s.p/MAX*100}" style="background:${s.c}">${s.p}</div>`).join("")+[[130,"Target 130",""]].map(([v,l,c])=>`<div class="cut ${c}" style="left:${v/MAX*100}%"><span>${l}</span></div>`).join("");
+  $("#axis").innerHTML=[0,40,60,100,120,130,150].map(v=>`<span style="left:${v/MAX*100}%">${v}</span>`).join("");
   $("#legend").innerHTML=segs.map(s=>`<div class="lg"><span class="dot" style="background:${s.c};${s.ok?"":"opacity:.35"}"></span><div>${esc(s.l)}<div class="st">${s.ok?"Secured":esc(s.st)}</div></div><b>+${s.p}</b></div>`).join("");
   if($("#ptsBox").classList.contains("in"))grow();
 }
 
 /* ---------- money ---------- */
-const GROUPS=[["Vanshika: exams and APC","her"],["Yash: English + ACS","yash"],["Melbourne workshop trip","trip"],["Visa, medicals, police","visa"],["Moving and setting up","move"],["Wedding admin and other","other"]];
+const GROUPS=[["Vanshika: exams and APC","her"],["Yash: English","yash"],["Melbourne workshop trip","trip"],["Visa, medicals, police","visa"],["Moving and setting up","move"],["Wedding admin and other","other"]];
 const TRIP=new Set(["visitor","flights-ws","stay-ws","ins-ws","fx-ws","ws-book","workshop"]);
 const grp=t=>TRIP.has(t.id)?"trip":t.p==="p6"?"visa":(t.p==="p7"||t.p==="p8")?"move":t.who==="yash"?"yash":t.who==="her"?"her":"other";
 const COLS={her:"#ff8a6b",yash:"#62cfe0",trip:"#f0b35a",visa:"#d68fb0",move:"#7fd08a",other:"#8fa39c"};
@@ -814,12 +815,13 @@ function grow(){
 
 /* ---------- risks ---------- */
 const RISKS=[
- {h:"Vanshika's Superior English",p:"Without IELTS 8 in every band (or PTE L69 R70 W85 S88) she has 70 points or less and is unlikely to be invited. Do it early and budget 3 attempts.",hot:1},
+ {h:"Vanshika's Superior English",p:"IELTS 8 in every band (or PTE L69 R70 W85 S88) is worth 40 points under the new test; Proficient gives only 20. Do it early and budget 3 attempts.",hot:1},
  {h:"June result vs the September window",p:"Results land in late July, after the September window closes on 20 July. A fail means 2 December 2027 and about 6 months' delay.",hot:1},
- {h:"Yash's ACS validity",p:"Valid 24 months with no renewal. It must be valid on the invitation day, or partner points fall to 5. Lodge Jun – Aug 2027."},
+ {h:"New points test, details pending",p:"From 1 Jul 2027 the new test applies. The pass mark, physio cutoffs, priority-skills occupations and 190 state groups are still to be set by the minister. Check them before the EOI.",hot:1},
+ {h:"Her experience must count",p:"Her 20 experience points depend on APC accepting her paid work from 7 Apr 2025. Keep the monthly payslip and bank trail and make DCPOT permanent."},
  {h:"DCPOT still provisional",p:"AHPRA wants a good-standing certificate sent by DCPOT, issued within 3 months of her application. Make it permanent and learn its process now."},
  {h:"Interim Certificate expiry",p:"Valid about 2 years, to around Dec 2028. APC can reissue it, but a slow pathway needs watching."},
- {h:"Policy can move the cutoff",p:"Physio was 75 in June 2026. Points-test changes or smaller 189 quotas could raise it; the 190 adds +5 as a hedge."},
+ {h:"Partner points",p:"A single applicant gets 20 partner points; she gets 5 to 15 depending on Yash's English. Proficient or Superior English from Yash closes most of that gap."},
  {h:"60 days after invitation",p:"Have Form 80s, police certificates and documents ready before the invitation so the visa goes in within days."},
  {h:"Initial entry date",p:"After the grant, enter Australia before the date on the grant letter, usually 12 months after the earlier of medicals and police certificates."}];
 $("#riskList").innerHTML=RISKS.map((r,i)=>`<div class="rk rv ${r.hot?"hot":""}" style="transition-delay:${i*70}ms"><h3>${r.hot?'<span class="dot" style="background:var(--rust)"></span>':""}${esc(r.h)}</h3><p>${esc(r.p)}</p></div>`).join("");
