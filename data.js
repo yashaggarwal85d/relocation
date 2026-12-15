@@ -87,6 +87,9 @@ window.TASKS = [
   { id: "good-standing", p: "p5", who: "her", t: "Request DCPOT and IAP good-standing certificates, sent directly to AHPRA", d: "2027-12-01", where: "DCPOT + IAP", inr: 3000, est: 1, n: "Must be issued within 3 months of her AHPRA application. If AHPRA decides more than 6 months after the certificate date, she needs a new one." },
   { id: "skills-out", p: "p5", who: "her", t: "Skills assessment outcome", d: "2028-01-31", where: "APC", inr: 0, est: 1, k: "m" },
   { id: "ahpra", p: "p5", who: "her", t: "Apply for AHPRA general registration", d: "2028-02-01", where: "AHPRA online", inr: 46000, est: 1, n: "Application fee plus A$211 a year. So clinics can hire her as soon as PR is granted.", l: "https://www.physiotherapyboard.gov.au/Registration/Overseas-Practitioners.aspx" },
+  { id: "ahpra-out", p: "p5", who: "her", t: "AHPRA general registration granted", d: "2028-04-01", where: "AHPRA", inr: 0, est: 1, k: "m", n: "Usually 1–3 months after a complete application. From here Australian clinics can see her on the public register." },
+  { id: "cv", p: "p5", who: "both", t: "Rewrite CVs in Australian format, update LinkedIn, set Seek alerts", d: "2028-04-02", where: "Seek, LinkedIn", inr: 0 },
+  { id: "jobhunt", p: "p5", who: "both", t: "Start the job hunt: apply and do video interviews from India while still employed", d: "2028-04-05", where: "Seek, LinkedIn, physio recruiters", inr: 0, k: "m", n: "Mention the PR application and expected grant date. A firm job offer can also open a state 190 job-offer stream (e.g. Tasmania) or an employer-sponsored visa as a backup." },
   { id: "marn", p: "p5", who: "both", t: "Registered migration agent (check the MARN) reviews every points claim before the EOI", d: "2028-01-20", due: "2028-02-04", where: "Video call", aud: 300, est: 1, k: "x", n: "Ask them to confirm: her experience from 7 Apr 2025 counts even though DCPOT registration dates from 27 Jul 2026 (if not, the 20 points arrive on 27 Jul 2028), Yash's degree and English partner points, the new pass mark and 190 state group." },
   { id: "eoi", p: "p5", who: "her", t: "Lodge the EOI: 189 + 190 (South Australia) at about 130 points", d: "2028-02-05", where: "SkillSelect, inside ImmiAccount", inr: 0, k: "x", n: "Scored under the new points test. Claim partner points with Yash's degree and English. Free to lodge.", l: "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect" },
   { id: "state-roi", p: "p5", who: "her", t: "Check whether South Australia needs a separate ROI (offshore physios are picked from EOIs); Tasmania is unlikely without a Tasmanian job offer", d: "2028-02-10", where: "migration.sa.gov.au", inr: 0, l: "https://migration.sa.gov.au/" },
@@ -103,8 +106,6 @@ window.TASKS = [
   { id: "grant", p: "p6", who: "both", t: "PR GRANTED. Note the initial entry date", d: "2028-11-15", where: "ImmiAccount", inr: 0, est: 1, k: "m", n: "The initial entry date is usually 12 months from the earlier of the medicals and police certificates." },
 
   // ---------- p7 wind down India ----------
-  { id: "cv", p: "p7", who: "both", t: "Rewrite CVs in Australian format, update LinkedIn location, set Seek alerts", d: "2028-11-20", where: "Seek, LinkedIn", inr: 0 },
-  { id: "jobhunt", p: "p7", who: "both", t: "Job-hunt from India while still employed", d: "2028-11-25", where: "Seek, LinkedIn, recruiters", inr: 0 },
   { id: "apa", p: "p7", who: "her", t: "Join the APA and arrange professional indemnity insurance", d: "2028-12-01", where: "Australian Physiotherapy Association", inr: 25000, est: 1 },
   { id: "city", p: "p7", who: "both", t: "Pick the landing city (190 state if nominated there)", d: "2028-11-25", where: "", inr: 0 },
   { id: "notice", p: "p7", who: "yash", t: "Resign from TI, serve notice, collect relieving letter and full and final", d: "2029-01-05", where: "TI", inr: 0 },
@@ -282,8 +283,9 @@ window.DETAIL = {
   "s56": { pre: ["visa"], dl: "The deadline written in the request (often 28 days).", l: L.immi },
   "grant": { pre: ["visa", "medicals"], exp: "Enter Australia before the initial entry date. Travel facility: 5 years.", l: L.v189 },
 
-  "cv": { pre: ["grant"], l: L.seek },
-  "jobhunt": { pre: ["cv"], l: L.seek },
+  "ahpra-out": { pre: ["ahpra"], dl: "About 1–3 months after applying.", exp: "Renews every year by 30 Nov.", l: L.pba },
+  "cv": { pre: ["ahpra-out"], l: L.seek },
+  "jobhunt": { pre: ["cv", "ahpra-out"], dl: "Start as soon as AHPRA registration is granted; keep going until you land.", l: L.seek },
   "apa": { pre: ["ahpra"], exp: "Annual membership and insurance.", l: L.apa },
   "city": { pre: ["grant"], l: L.v190 },
   "notice": { pre: ["grant", "y-vest"], l: L.epfo },
