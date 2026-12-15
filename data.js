@@ -17,7 +17,7 @@ window.PHASES = [
 window.TASKS = [
   // ---------- p0 done ----------
   { id: "iap", p: "p0", who: "her", t: "IAP full Annual Certificate of Membership", d: "2026-11-15", where: "IAP portal", inr: 3000, est: 1, done: 1, n: "APC needs the full certificate for India-trained physios; provisional is not accepted." },
-  { id: "dcpot-prov", p: "p0", who: "her", t: "DCPOT registration (provisional)", d: "2026-10-30", where: "Delhi Council for Physiotherapy & Occupational Therapy", inr: 0, done: 1, n: "Her legal licence to practise in Delhi. Still to be made permanent (see Groundwork)." },
+  { id: "dcpot-prov", p: "p0", who: "her", t: "DCPOT registration (provisional)", d: "2026-07-27", where: "Delhi Council for Physiotherapy & Occupational Therapy", inr: 0, done: 1, n: "Her legal licence to practise in Delhi. Still to be made permanent (see Groundwork)." },
   { id: "elig", p: "p0", who: "her", t: "APC Eligibility Assessment", d: "2026-12-03", where: "APC candidate portal", aud: 1170, done: 1, k: "m", l: "https://physiocouncil.com.au/for-physiotherapists/assessment-for-registration/eligibility-assessment/" },
   { id: "cst", p: "p0", who: "her", t: "Cultural Safety Training", d: "2026-12-05", where: "APC online, self-paced", aud: 242, done: 1 },
   { id: "interim", p: "p0", who: "her", t: "APC Interim Certificate received", d: "2026-12-10", where: "APC", inr: 0, done: 1, k: "m", n: "Valid 2 years (to about Dec 2028). APC can reissue it if it runs out mid-pathway. Unlocks supervised-practice jobs (482 backup)." },
@@ -87,7 +87,10 @@ window.TASKS = [
   { id: "good-standing", p: "p5", who: "her", t: "Request DCPOT and IAP good-standing certificates, sent directly to AHPRA", d: "2027-12-01", where: "DCPOT + IAP", inr: 3000, est: 1, n: "Must be issued within 3 months of her AHPRA application. If AHPRA decides more than 6 months after the certificate date, she needs a new one." },
   { id: "skills-out", p: "p5", who: "her", t: "Skills assessment outcome", d: "2028-01-31", where: "APC", inr: 0, est: 1, k: "m" },
   { id: "ahpra", p: "p5", who: "her", t: "Apply for AHPRA general registration", d: "2028-02-01", where: "AHPRA online", inr: 46000, est: 1, n: "Application fee plus A$211 a year. So clinics can hire her as soon as PR is granted.", l: "https://www.physiotherapyboard.gov.au/Registration/Overseas-Practitioners.aspx" },
-  { id: "marn", p: "p5", who: "both", t: "Optional: one-off points check by a registered migration agent (check the MARN)", d: "2028-01-20", where: "Video call", aud: 300, est: 1, opt: 1 },
+  { id: "ahpra-out", p: "p5", who: "her", t: "AHPRA general registration granted", d: "2028-04-01", where: "AHPRA", inr: 0, est: 1, k: "m", n: "Usually 1–3 months after a complete application. From here Australian clinics can see her on the public register." },
+  { id: "cv", p: "p5", who: "both", t: "Rewrite CVs in Australian format, update LinkedIn, set Seek alerts", d: "2028-04-02", where: "Seek, LinkedIn", inr: 0 },
+  { id: "jobhunt", p: "p5", who: "both", t: "Start the job hunt: apply and do video interviews from India while still employed", d: "2028-04-05", where: "Seek, LinkedIn, physio recruiters", inr: 0, k: "m", n: "Mention the PR application and expected grant date. A firm job offer can also open a state 190 job-offer stream (e.g. Tasmania) or an employer-sponsored visa as a backup." },
+  { id: "marn", p: "p5", who: "both", t: "Registered migration agent (check the MARN) reviews every points claim before the EOI", d: "2028-01-20", due: "2028-02-04", where: "Video call", aud: 300, est: 1, k: "x", n: "Ask them to confirm: her experience from 7 Apr 2025 counts even though DCPOT registration dates from 27 Jul 2026 (if not, the 20 points arrive on 27 Jul 2028), Yash's degree and English partner points, the new pass mark and 190 state group." },
   { id: "eoi", p: "p5", who: "her", t: "Lodge the EOI: 189 + 190 (South Australia) at about 130 points", d: "2028-02-05", where: "SkillSelect, inside ImmiAccount", inr: 0, k: "x", n: "Scored under the new points test. Claim partner points with Yash's degree and English. Free to lodge.", l: "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect" },
   { id: "state-roi", p: "p5", who: "her", t: "Check whether South Australia needs a separate ROI (offshore physios are picked from EOIs); Tasmania is unlikely without a Tasmanian job offer", d: "2028-02-10", where: "migration.sa.gov.au", inr: 0, l: "https://migration.sa.gov.au/" },
   { id: "watch", p: "p5", who: "both", t: "Watch each invitation round and the new physio cutoff (the old 75 no longer applies)", d: "2028-03-01", where: "SkillSelect rounds", inr: 0, l: "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/invitation-rounds" },
@@ -103,8 +106,6 @@ window.TASKS = [
   { id: "grant", p: "p6", who: "both", t: "PR GRANTED. Note the initial entry date", d: "2028-11-15", where: "ImmiAccount", inr: 0, est: 1, k: "m", n: "The initial entry date is usually 12 months from the earlier of the medicals and police certificates." },
 
   // ---------- p7 wind down India ----------
-  { id: "cv", p: "p7", who: "both", t: "Rewrite CVs in Australian format, update LinkedIn location, set Seek alerts", d: "2028-11-20", where: "Seek, LinkedIn", inr: 0 },
-  { id: "jobhunt", p: "p7", who: "both", t: "Job-hunt from India while still employed", d: "2028-11-25", where: "Seek, LinkedIn, recruiters", inr: 0 },
   { id: "apa", p: "p7", who: "her", t: "Join the APA and arrange professional indemnity insurance", d: "2028-12-01", where: "Australian Physiotherapy Association", inr: 25000, est: 1 },
   { id: "city", p: "p7", who: "both", t: "Pick the landing city (190 state if nominated there)", d: "2028-11-25", where: "", inr: 0 },
   { id: "notice", p: "p7", who: "yash", t: "Resign from TI, serve notice, collect relieving letter and full and final", d: "2029-01-05", where: "TI", inr: 0 },
@@ -140,7 +141,7 @@ window.TASKS = [
 window.KEYDATES = [
   { d: "2027-01-20", t: "Written applications open" },
   { d: "2027-03-04", t: "Wedding" },
-  { d: "2027-04-01", t: "EOIs can be updated for the new points test (approx.)" },
+  { d: "2027-04-02", t: "EOIs can be lodged or updated for the new points test" },
   { d: "2027-04-07", t: "2 years' experience: +20 points" },
   { d: "2027-04-27", t: "Written applications close" },
   { d: "2027-06-10", t: "Written exam" },
@@ -148,6 +149,7 @@ window.KEYDATES = [
   { d: "2027-07-20", t: "Sep sitting window closes" },
   { d: "2027-10-19", t: "Dec sitting window closes" },
   { d: "2027-12-02", t: "Fallback written exam" },
+  { d: "2028-07-27", t: "2 years since DCPOT registration (fallback date for her +20 experience points)" },
   { d: "2028-12-10", t: "Interim Certificate expires (approx.)" }
 ];
 
@@ -267,8 +269,8 @@ window.DETAIL = {
   "good-standing": { pre: ["dcpot-perm", "iap-renew"], dl: "Request about 2–3 months before applying to AHPRA.", exp: "Must be issued within 3 months of the AHPRA application; replace if AHPRA decides more than 6 months after its date.", docs: ["AHPRA's address for direct sending", "Fee (DCPOT about ₹1,500)"], l: L.ahpra },
   "skills-out": { pre: ["skills-pr"], dl: "About 8–10 weeks after applying.", exp: "See the Skills Assessment step.", l: L.apcSkills },
   "ahpra": { pre: ["final-cert", "good-standing", "eng-test"], dl: "Her English result must be under 2 years old when she applies (Feb 2027 test is fine to Feb 2029). AHPRA may also ask for an international criminal history check (standard from 15 Jul 2026).", exp: "General registration renews every year by 30 Nov.", docs: ["Final Certificate", "Good-standing certificates (sent directly)", "English test", "Passport", "Criminal history declarations"], l: L.pba },
-  "marn": { pre: ["skills-out"], l: L.mara },
-  "eoi": { pre: ["skills-out", "eng-test", "naati", "y-eng", "new-test"], dl: "As soon as the skills assessment arrives.", exp: "An EOI stays in SkillSelect for 2 years. SkillSelect has been inside ImmiAccount since 30 Nov 2026.", docs: ["Skills assessment", "English result", "NAATI result", "Yash's degree + English", "Employment dates"], l: L.skillselect },
+  "marn": { pre: ["skills-out", "eng-test", "naati", "y-eng"], dl: "Before the EOI on 5 Feb 2028.", docs: ["Skills assessment outcome", "Both English results", "NAATI result", "Her experience letter, payslips and bank statements", "DCPOT registration certificate", "Yash's degree and transcripts"], l: L.mara },
+  "eoi": { pre: ["skills-out", "eng-test", "naati", "y-eng", "new-test", "marn"], dl: "As soon as the skills assessment arrives.", exp: "An EOI stays in SkillSelect for 2 years. SkillSelect has been inside ImmiAccount since 30 Nov 2026.", docs: ["Skills assessment", "English result", "NAATI result", "Yash's degree + English", "Employment dates"], l: L.skillselect },
   "state-roi": { pre: ["eoi"], l: L.sa },
   "watch": { pre: ["eoi"], l: L.rounds },
 
@@ -281,8 +283,9 @@ window.DETAIL = {
   "s56": { pre: ["visa"], dl: "The deadline written in the request (often 28 days).", l: L.immi },
   "grant": { pre: ["visa", "medicals"], exp: "Enter Australia before the initial entry date. Travel facility: 5 years.", l: L.v189 },
 
-  "cv": { pre: ["grant"], l: L.seek },
-  "jobhunt": { pre: ["cv"], l: L.seek },
+  "ahpra-out": { pre: ["ahpra"], dl: "About 1–3 months after applying.", exp: "Renews every year by 30 Nov.", l: L.pba },
+  "cv": { pre: ["ahpra-out"], l: L.seek },
+  "jobhunt": { pre: ["cv", "ahpra-out"], dl: "Start as soon as AHPRA registration is granted; keep going until you land.", l: L.seek },
   "apa": { pre: ["ahpra"], exp: "Annual membership and insurance.", l: L.apa },
   "city": { pre: ["grant"], l: L.v190 },
   "notice": { pre: ["grant", "y-vest"], l: L.epfo },
