@@ -140,7 +140,7 @@ window.TASKS = [
 window.KEYDATES = [
   { d: "2027-01-20", t: "Written applications open" },
   { d: "2027-03-04", t: "Wedding" },
-  { d: "2027-04-01", t: "EOIs can be updated for the new points test (approx.)" },
+  { d: "2027-04-02", t: "EOIs can be lodged or updated for the new points test" },
   { d: "2027-04-07", t: "2 years' experience: +20 points" },
   { d: "2027-04-27", t: "Written applications close" },
   { d: "2027-06-10", t: "Written exam" },
