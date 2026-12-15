@@ -646,9 +646,9 @@ const FLOW_YASH=[{l:"Degree + documents",ids:["y-docs"]},{l:"English: Proficient
 /* the trail: lanterns placed on a serpentine path that winds row by row */
 const mon=d=>d.toLocaleDateString("en-GB",{month:"short",year:"numeric"}),dmy=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
 function stageDate(n){const ts=n.ids.map(id=>byId[id]).filter(Boolean);const key=ts.filter(t=>t.k==="x"||t.k==="m").pop();
-  if(key&&ts.length<=3&&(key.k==="x"||n.c))return dmy(pd(key.d));
-  const ds=ts.map(t=>pd(t.d)).sort((a,b)=>a-b);if(!ds.length)return"";const a=mon(ds[0]),b=mon(ds[ds.length-1]);
-  if(a===b)return a;const[am,ay]=a.split(" "),[bm,by]=b.split(" ");return ay===by?`${am} – ${bm} ${by}`:`${a} – ${b}`}
+  if(key&&(key.k==="x"||n.c))return dmy(pd(key.d));
+  const ds=ts.map(t=>pd(t.d)).sort((a,b)=>a-b);if(!ds.length)return"";const a=dmy(ds[0]),b=dmy(ds[ds.length-1]);
+  if(a===b)return a;const[ad,am,ay]=a.split(" "),[bd,bm,by]=b.split(" ");return ay===by?(am===bm?`${ad} – ${bd} ${bm} ${by}`:`${ad} ${am} – ${b}`):`${a} – ${b}`}
 const TR_SUB={"Clinical Workshop":"Melbourne","Skills Assessment":"A$1,674","English: Proficient+":"Superior = +15"};
 function trailHTML(list,key,box){
   const W=box.clientWidth||340,cols=Math.max(3,Math.min(6,Math.floor(W/(W<520?100:122)))),cw=W/cols,RH=W<520?172:170,n=list.length,rows=Math.ceil(n/cols);
