@@ -27,7 +27,7 @@ window.TASKS = [
   { id: "dcpot-ask", p: "p1", who: "her", t: "Ask DCPOT how it sends a good-standing certificate directly to AHPRA, and how long it takes", d: "2026-12-22", where: "DCPOT, by email or visit", inr: 0, n: "AHPRA wants certificates sent by the authority itself. Knowing DCPOT's process a year early avoids a 2028 delay." },
   { id: "study-start", p: "p1", who: "her", t: "Start light written-exam study: APC Written Assessment booklet + Physiotherapy Practice Thresholds", d: "2026-12-15", where: "Home, 45–60 min a day", inr: 0, l: "https://physiocouncil.com.au/international-physiotherapists/australian-physiotherapy-entry-pathway/written-assessment" },
   { id: "diag-mock", p: "p1", who: "her", t: "Take one diagnostic written-exam mock to find weak areas", d: "2026-12-28", where: "Online", inr: 3000, est: 1 },
-  { id: "course", p: "p1", who: "her", t: "Decide on a written-exam prep course (optional; worth it mainly for the written)", d: "2027-01-10", where: "Online providers", inr: 50000, est: 1, n: "A failed sitting costs A$2,017 and 6 months, so a course is cheap insurance." },
+  { id: "course", p: "p1", who: "her", t: "Decide on a written-exam prep course (optional; worth it mainly for the written)", d: "2027-01-10", where: "Online providers", inr: 50000, est: 1, n: "A failed sitting costs A$2,078 and 6 months, so a course is cheap insurance." },
   { id: "eng-mock", p: "p1", who: "her", t: "Scored English mock to see the gap to Superior (PTE L69 R70 W85 S88)", d: "2026-12-20", where: "Pearson scored practice test", inr: 3500, est: 1, l: "https://www.pearsonpte.com/pte-academic" },
   { id: "eng-prep", p: "p1", who: "her", t: "Daily English prep for the top band, writing and speaking first", d: "2026-12-15", where: "Home, 30 min a day", inr: 0 },
   { id: "passports", p: "p1", who: "both", t: "Check both passports are valid to at least 2031; renew now if not", d: "2026-12-18", where: "Passport Seva Kendra", inr: 1500, est: 1, n: "A renewal mid-visa means re-linking the new passport in ImmiAccount. Cheaper to do it now. She keeps her current surname until PR." },
@@ -39,7 +39,7 @@ window.TASKS = [
   { id: "budget", p: "p1", who: "both", t: "Set up a savings plan for ₹27–31 lakh total, with a separate travel and exam fund", d: "2027-01-01", where: "Bank / sheet", inr: 0 },
 
   // ---------- p2 book, test, marry ----------
-  { id: "book-written", p: "p2", who: "her", t: "Book the 10 June 2027 APEP Written Assessment on the day applications open", d: "2027-01-20", due: "2027-04-27", where: "APC candidate portal", aud: 2017, k: "x", n: "Window 20 Jan – 27 Apr 2027. Book early; don't wait for the deadline.", l: "https://physiocouncil.com.au/international-physiotherapists/australian-physiotherapy-entry-pathway/written-assessment" },
+  { id: "book-written", p: "p2", who: "her", t: "Book the 10 June 2027 APEP Written Assessment on the day applications open", d: "2027-01-20", due: "2027-04-27", where: "APC candidate portal", aud: 2078, k: "x", n: "Window 20 Jan – 27 Apr 2027. Book early; don't wait for the deadline.", l: "https://physiocouncil.com.au/international-physiotherapists/australian-physiotherapy-entry-pathway/written-assessment" },
   { id: "eng-test", p: "p2", who: "her", t: "English test until Superior: IELTS 8 in every band, or PTE L69 R70 W85 S88", d: "2027-02-10", due: "2027-02-25", where: "PTE / IELTS centre, Delhi NCR", inr: 56700, est: 1, k: "x", n: "Budget 3 attempts at ₹18,900. Ideally done before the wedding. Make-or-break: Superior is worth 40 points under the new test, Proficient only 20. Valid 3 years for the EOI.", l: "https://www.pearsonpte.com/pte-academic" },
   { id: "wedding", p: "p2", who: "both", t: "Wedding", d: "2027-03-04", where: "", inr: 0, k: "m" },
   { id: "marriage-reg", p: "p2", who: "both", t: "Register the marriage and get the certificate", d: "2027-03-20", due: "2027-04-30", where: "SDM / Registrar of Marriages office", inr: 1000, est: 1, n: "Both passports, Aadhaar, wedding photos, invitation card, 2 witnesses. Order 2–3 certified copies." },
@@ -60,13 +60,13 @@ window.TASKS = [
 
   // ---------- p4 finish APEP ----------
   { id: "w-result", p: "p4", who: "her", t: "Written result arrives (about 6 weeks)", d: "2027-07-22", where: "APC portal", inr: 0, est: 1, k: "m" },
-  { id: "w-fallback", p: "p4", who: "her", t: "Only if she fails: apply for the 2 Dec 2027 sitting", d: "2027-07-25", due: "2027-10-19", where: "APC portal", aud: 2017, opt: 1, n: "The 2 Sep window closes 20 Jul, before results. Window for 2 Dec: 21 Jul – 19 Oct 2027. Pushes the EOI about 6 months." },
+  { id: "w-fallback", p: "p4", who: "her", t: "Only if she fails: apply for the 2 Dec 2027 sitting", d: "2027-07-25", due: "2027-10-19", where: "APC portal", aud: 2078, opt: 1, n: "The 2 Sep window closes 20 Jul, before results. Window for 2 Dec: 21 Jul – 19 Oct 2027. Pushes the EOI about 6 months." },
   { id: "y-eng", p: "p4", who: "yash", t: "English test: Proficient (PTE L58 R59 W69 S76 or IELTS 7 each), aim for Superior (PTE L69 R70 W85 S88 or IELTS 8 each)", d: "2027-09-15", due: "2027-12-31", where: "PTE / IELTS centre", inr: 56700, est: 1, k: "x", n: "With your degree, partner points are 5 at Competent, 10 at Proficient and 15 at Superior. Budget 3 attempts at ₹18,900. Valid 3 years.", l: "https://www.pearsonpte.com/pte-academic" },
   { id: "naati", p: "p4", who: "her", t: "NAATI CCL Hindi test (+5 points)", d: "2027-08-10", due: "2027-10-31", where: "Online", aud: 814, k: "x", n: "Book once the written is done. Practise dialogues for 3–4 weeks.", l: "https://www.naati.com.au/ccl/" },
   { id: "cap-book", p: "p4", who: "her", t: "Book the Capability Assessment as soon as the written pass lands", d: "2027-07-25", where: "APC portal", aud: 2928 },
   { id: "cap-prep", p: "p4", who: "her", t: "Capability prep: talk cases out loud, tidy open-book notes, 3–5 mock vivas on video", d: "2027-08-01", where: "Home + a physio practising in Australia", inr: 15000, est: 1 },
   { id: "capability", p: "p4", who: "her", t: "APEP Capability Assessment (online oral, 1.5 hours)", d: "2027-09-10", where: "Online", inr: 0, est: 1, k: "x" },
-  { id: "ws-book", p: "p4", who: "her", t: "Book the Clinical Workshop date the day Capability is passed (dates are limited)", d: "2027-09-25", where: "APC portal", aud: 1464, est: 1 },
+  { id: "ws-book", p: "p4", who: "her", t: "Book the Clinical Workshop date the day Capability is passed (dates are limited)", d: "2027-09-25", where: "APC portal", aud: 1903, est: 1 },
   { id: "visitor", p: "p4", who: "her", t: "Apply for the Visitor visa (subclass 600) 1–2 months before the workshop", d: "2027-09-25", where: "ImmiAccount", aud: 250, n: "Leave letter from clinic, bank statements, workshop booking, return ticket, hotel booking. Add Yash too if he travels.", l: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600" },
   { id: "flights-ws", p: "p4", who: "her", t: "Book return flights Delhi – Melbourne", d: "2027-10-01", where: "Airline", inr: 75000, est: 1 },
   { id: "stay-ws", p: "p4", who: "her", t: "Book 5–6 nights near Hawthorn, Melbourne", d: "2027-10-01", where: "Hotel / Airbnb", inr: 55000, est: 1 },
@@ -88,8 +88,8 @@ window.TASKS = [
   { id: "skills-out", p: "p5", who: "her", t: "Skills assessment outcome", d: "2028-01-31", where: "APC", inr: 0, est: 1, k: "m" },
   { id: "ahpra", p: "p5", who: "her", t: "Apply for AHPRA general registration", d: "2028-02-01", where: "AHPRA online", inr: 46000, est: 1, n: "Application fee plus A$211 a year. So clinics can hire her as soon as PR is granted.", l: "https://www.physiotherapyboard.gov.au/Registration/Overseas-Practitioners.aspx" },
   { id: "marn", p: "p5", who: "both", t: "Optional: one-off points check by a registered migration agent (check the MARN)", d: "2028-01-20", where: "Video call", aud: 300, est: 1, opt: 1 },
-  { id: "eoi", p: "p5", who: "her", t: "Lodge the EOI: 189 + 190 (South Australia, Tasmania) at about 130 points", d: "2028-02-05", where: "SkillSelect", inr: 0, k: "x", n: "Scored under the new points test. Claim partner points with Yash's degree and English. Free to lodge.", l: "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect" },
-  { id: "state-roi", p: "p5", who: "her", t: "Register interest with South Australia and Tasmania if their portals need a separate ROI", d: "2028-02-10", where: "migration.sa.gov.au, Migration Tasmania", inr: 0, l: "https://migration.sa.gov.au/" },
+  { id: "eoi", p: "p5", who: "her", t: "Lodge the EOI: 189 + 190 (South Australia) at about 130 points", d: "2028-02-05", where: "SkillSelect, inside ImmiAccount", inr: 0, k: "x", n: "Scored under the new points test. Claim partner points with Yash's degree and English. Free to lodge.", l: "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect" },
+  { id: "state-roi", p: "p5", who: "her", t: "Check whether South Australia needs a separate ROI (offshore physios are picked from EOIs); Tasmania is unlikely without a Tasmanian job offer", d: "2028-02-10", where: "migration.sa.gov.au", inr: 0, l: "https://migration.sa.gov.au/" },
   { id: "watch", p: "p5", who: "both", t: "Watch each invitation round and the new physio cutoff (the old 75 no longer applies)", d: "2028-03-01", where: "SkillSelect rounds", inr: 0, l: "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/invitation-rounds" },
 
   // ---------- p6 invitation → grant ----------
@@ -222,7 +222,7 @@ window.DETAIL = {
   "h-clinic": { docs: ["Shop and establishment or GST certificate"] },
   "budget": {},
 
-  "book-written": { pre: ["interim"], dl: "Window 20 Jan – 27 Apr 2027. Book on day one.", exp: "One sitting (10 Jun 2027). A resit costs the full A$2,017.", docs: ["APC candidate portal login", "Interim Certificate", "Card for A$2,017"], l: L.apcWritten },
+  "book-written": { pre: ["interim"], dl: "Window 20 Jan – 27 Apr 2027. Book on day one.", exp: "One sitting (10 Jun 2027). A resit costs the full A$2,078.", docs: ["APC candidate portal login", "Interim Certificate", "Card for A$2,078"], l: L.apcWritten },
   "eng-test": { pre: ["eng-mock"], dl: "Before the wedding if possible; must be in hand before the EOI (Feb 2028).", exp: "3 years from the test date for points (Feb 2027 → Feb 2030).", docs: ["Passport (name must match exactly)", "Booking fee ₹18,900 per attempt"], l: L.pte },
   "wedding": {},
   "marriage-reg": { pre: ["wedding"], dl: "Within a few weeks of the wedding.", exp: "No expiry.", docs: ["Both passports", "Aadhaar", "Wedding photos", "Invitation card", "2 witnesses with ID", "Address proof"], l: L.edistrict },
@@ -266,9 +266,9 @@ window.DETAIL = {
   "exp-letter": { docs: ["Clinic letterhead", "Start date 7 Apr 2025", "Hours", "Duties", "Salary", "Owner signature"] },
   "good-standing": { pre: ["dcpot-perm", "iap-renew"], dl: "Request about 2–3 months before applying to AHPRA.", exp: "Must be issued within 3 months of the AHPRA application; replace if AHPRA decides more than 6 months after its date.", docs: ["AHPRA's address for direct sending", "Fee (DCPOT about ₹1,500)"], l: L.ahpra },
   "skills-out": { pre: ["skills-pr"], dl: "About 8–10 weeks after applying.", exp: "See the Skills Assessment step.", l: L.apcSkills },
-  "ahpra": { pre: ["final-cert", "good-standing", "eng-test"], exp: "General registration renews every year by 30 Nov.", docs: ["Final Certificate", "Good-standing certificates (sent directly)", "English test", "Passport", "Criminal history declarations"], l: L.pba },
+  "ahpra": { pre: ["final-cert", "good-standing", "eng-test"], dl: "Her English result must be under 2 years old when she applies (Feb 2027 test is fine to Feb 2029). AHPRA may also ask for an international criminal history check (standard from 15 Jul 2026).", exp: "General registration renews every year by 30 Nov.", docs: ["Final Certificate", "Good-standing certificates (sent directly)", "English test", "Passport", "Criminal history declarations"], l: L.pba },
   "marn": { pre: ["skills-out"], l: L.mara },
-  "eoi": { pre: ["skills-out", "eng-test", "naati", "y-eng", "new-test"], dl: "As soon as the skills assessment arrives.", exp: "An EOI stays in SkillSelect for 2 years.", docs: ["Skills assessment", "English result", "NAATI result", "Yash's degree + English", "Employment dates"], l: L.skillselect },
+  "eoi": { pre: ["skills-out", "eng-test", "naati", "y-eng", "new-test"], dl: "As soon as the skills assessment arrives.", exp: "An EOI stays in SkillSelect for 2 years. SkillSelect has been inside ImmiAccount since 30 Nov 2026.", docs: ["Skills assessment", "English result", "NAATI result", "Yash's degree + English", "Employment dates"], l: L.skillselect },
   "state-roi": { pre: ["eoi"], l: L.sa },
   "watch": { pre: ["eoi"], l: L.rounds },
 
